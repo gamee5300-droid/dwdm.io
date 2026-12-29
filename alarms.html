@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คู่มือดู Alarm ใน CTC สำหรับ T1 (ฉบับเต็ม)</title>
+  <style>
+    :root {
+      --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8;
+      --accent:#38bdf8; --border:#334155; --danger:#f87171;
+    }
+    * { box-sizing:border-box; }
+    body { font-family:system-ui,-apple-system,sans-serif; max-width:1120px; margin:24px auto; padding:0 16px; background:var(--bg); color:var(--text); line-height:1.6; }
+    nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; position:sticky; top:0; background:rgba(15,23,42,0.94); backdrop-filter:blur(8px); padding:10px 0; z-index:10; border-bottom:1px solid var(--border); }
+    nav a { text-decoration:none; color:var(--text); background:var(--card); border:1px solid var(--border); padding:6px 12px; border-radius:8px; font-size:0.9rem; }
+    nav a.active { background:#0284c7; border-color:#38bdf8; color:#fff; font-weight:600; }
+    h1 { margin:0 0 6px; font-size:1.6rem; }
+    .sub { color:var(--muted); margin-bottom:16px; font-size:0.92rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:16px; }
+    h2 { margin:0 0 10px; font-size:1.15rem; color:var(--accent); }
+    h3 { margin:14px 0 6px; font-size:1rem; color:#fde68a; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+    th, td { padding:8px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+    th { background:#0b1220; color:var(--accent); }
+    code { background:#0f172a; padding:2px 6px; border-radius:6px; border:1px solid var(--border); }
+    ul.chk { list-style:none; padding:0; margin:0; }
+    ul.chk li { margin-bottom:6px; }
+    .note { background:#0f172a; border-left:4px solid var(--accent); padding:10px 12px; border-radius:6px; margin-top:10px; font-size:0.9rem; }
+    .warn { background:rgba(248,113,113,0.14); border:1px solid rgba(248,113,113,0.5); border-radius:10px; padding:10px 12px; margin-bottom:14px; font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="./index.html">หน้าหลัก</a>
+    <a href="./alarms.html" class="active">คู่มือ Alarm ฉบับเต็ม</a>
+    <a href="./circuits.html">ค้นหา Node &amp; วงจร (99/80)</a>
+  </nav>
+
+  <h1>คู่มือดู Alarm ใน CTC สำหรับ T1 (ฉบับเต็ม)</h1>
+  <div class="sub">28 Dec 2026 · @Tae · สถานะ: ฉบับร่าง · ใช้กับ Cisco ONS 15454 (เช็กเวอร์ชัน Software หน้างาน; แนวโน้ม Release 9.3+ / TNC-E)</div>
+
+  <div class="warn">
+    <strong>ข้อควรรู้ก่อนใช้:</strong> ระดับ Alarm ในตารางอ้างอิงค่าเริ่มต้น Cisco Release 8.5 (เทียบกับ 9.6 ตรงกันทั้งหมด ยกเว้น <code>APC-CORR-SKIPPED</code> ที่ยังไม่ได้เทียบ) ระบบจริงอาจตั้งไว้ต่างกันให้ยึดค่าใน CTC เป็นหลัก
+  </div>
+
+  <div class="card">
+    <h2>1. เจอ Alarm แล้วทำอะไรก่อน &amp; แจ้งเคส</h2>
+    <ol>
+      <li>T1 มีหน้าที่ดูให้ถูก จดให้ครบ และแจ้งให้เร็ว ไม่ต้องแก้อุปกรณ์เอง</li>
+      <li>จดเวลาที่เห็น แล้วดูคอลัมน์ <strong>Date</strong> ว่า Alarm ขึ้นจริงเมื่อไร</li>
+      <li>ดู <strong>Sev</strong> และ <strong>SA</strong>: Alarm ระดับ <code>CR</code> หรือ <code>MJ</code> และแถวที่ติ๊กช่อง <code>SA</code> ต้องดูก่อน</li>
+      <li>กด <strong>Synchronize</strong> เพื่อยืนยันว่า Alarm ยังอยู่จริง (สถานะ <code>R</code> คือยังไม่หาย)</li>
+      <li>ดูว่าขึ้นกี่ Node: เปิด <strong>Network View</strong> แล้วเทียบเวลา Alarm แต่ละตัว</li>
+      <li>แคปหน้าจอ ก่อนกดอะไรที่ทำให้รายการเปลี่ยน</li>
+      <li><strong>แจ้งและส่งเคส:</strong> เข้าเกณฑ์เหตุสำคัญตาม TOR ให้แจ้ง กฟภ. ทันที แล้วส่งข้อมูลให้ T2 โดยมี FORTH เป็นที่ปรึกษา; ติดตามจนปิดงานและบันทึกในฐานข้อมูล กฟภ.</li>
+      <li>ไม่แน่ใจว่าเป็นเหตุสำคัญหรือไม่ ให้โทรถาม T2 ทันที อย่ารอดูเองคนเดียว</li>
+      <li>ถ้า Node ดับหรือติดต่อไม่ได้ ให้ดูวงจรกระทบที่แท็บ Node กับวงจร (<a href="./circuits.html">หน้าค้นหา Node &amp; วงจร</a>)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>2. หน้าจอที่ใช้ดู Alarm &amp; สิทธิ์ผู้ใช้</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>แท็บ</th><th>ใช้ดูอะไร</th><th>ข้อควรรู้</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Alarms</strong></td><td>Alarm ที่เกิดอยู่ตอนนี้</td><td>ซ่อน Alarm รองให้ เช่น มี LOS แล้วจะไม่แสดง LOF</td></tr>
+          <tr><td><strong>Conditions</strong></td><td>ทุกสภาวะ รวมตัวที่ถูกซ่อน</td><td>ต้องกด Retrieve เองทุกครั้ง</td></tr>
+          <tr><td><strong>History</strong></td><td>Alarm ที่ผ่านมา</td><td>ติ๊ก Alarms เพื่อดูประวัติ และ Events เพื่อดู NA กับ Transient</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>สิทธิ์ผู้ใช้:</strong> แนะนำ User ระดับ Retrieve (ดูและ Synchronize ได้ แก้ค่าไม่ได้ ไม่ตัดการใช้งานเมื่อไม่แตะจอ) ส่วน Superuser ถูกตัดใน 15 นาที</div>
+  </div>
+
+  <div class="card">
+    <h2>3. เคส CM ที่พบบ่อย (ม.ค. 2567 – พ.ย. 2569: 242 เคส)</h2>
+    <p class="sub">จบที่การ์ด/อุปกรณ์ชำรุดเป็นส่วนใหญ่ มีเพียง 7 เคสที่จบที่สาย Fiber หรือ Patch Cord</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>คำในรายงาน</th><th>ชื่อใน CTC</th><th>จำนวน</th><th>สาเหตุที่พบมากที่สุด</th></tr></thead>
+        <tbody>
+          <tr><td>Equipment Failure</td><td><code>EQPT</code></td><td>70</td><td>การ์ด WXC 30, การ์ดควบคุม TNC 21</td></tr>
+          <tr><td>Rectifier Fail, AC Fail, Surge Fail</td><td>Alarm ตู้ไฟ</td><td>47</td><td>Rectifier, Controller หรือ Surge ชำรุด 46</td></tr>
+          <tr><td>Incoming Payload Signal Absent</td><td><code>LOS-P</code></td><td>28</td><td>การ์ด WXC 8, SFP/XFP 5, การ์ดขยาย/OSC 5</td></tr>
+          <tr><td>Fan Failure</td><td><code>FAN</code></td><td>28</td><td>พัดลม Shelf หรือพัดลมตู้ทั้งหมด</td></tr>
+          <tr><td>Optical Power Failure Low, High Loss</td><td><code>OPWR-LFAIL</code></td><td>15</td><td>การ์ด SMR 7, การ์ด WXC 3</td></tr>
+          <tr><td>Node Down, Loss of Communication</td><td>Node หายจาก CTC</td><td>14</td><td>ไฟสถานี 9, การ์ดควบคุม 2</td></tr>
+          <tr><td>Improper Removal</td><td><code>IMPROPRMVL</code></td><td>12</td><td>การ์ด 10x10G หรือ 100G 7</td></tr>
+          <tr><td>อื่น ๆ หรือไม่ระบุ Alarm</td><td>หลายชื่อ</td><td>28</td><td>SFP/XFP 10, การ์ดควบคุม TNC 6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">Node หายทั้งตัวให้ถามเรื่องไฟสถานีก่อน (9/14) · TNC 8/29 แก้ด้วยการ Reset/Reseat แต่ต้องให้ T2 สั่ง · กะกลางคืน 18:00–06:00 มี 41 เคส (~17%) · สถานีบ่อย: กฟน.1 (14), กฟจ.สุพรรณบุรี (8), กฟจ.นครสวรรค์ (6), กฟจ.ชัยนาท (6) · SLA ยึด TOR ห้ามเดา</div>
+  </div>
+
+  <div class="card">
+    <h2>4. Alarm ที่ควรรู้จัก (ตำแหน่งท้ายชื่อ: OTS, OMS, OCH, AOTS, TRUNK)</h2>
+    <h3>สัญญาณและ Fiber</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Alarm</th><th>ระดับ</th><th>ความหมาย</th><th>ดูต่อ</th></tr></thead>
+        <tbody>
+          <tr><td><code>LOS (OTS)</code></td><td>CR, SA</td><td>ไม่มีแสงเข้าจากช่วง Fiber มักเกิดจากสายขาด</td><td>Node อีกฝั่งขึ้นพร้อมกันหรือไม่</td></tr>
+          <tr><td><code>LOS-P (OTS, OMS, AOTS)</code></td><td>CR, SA</td><td>กำลังแสงขาเข้าต่ำกว่าเกณฑ์</td><td>มี LOS-O ด้วยหรือไม่</td></tr>
+          <tr><td><code>LOS-P (OCH)</code></td><td>CR, SA</td><td>แสงของช่องสัญญาณนั้นหายหรือต่ำเกิน</td><td>เป็นช่องเดียวหรือหลายช่อง</td></tr>
+          <tr><td><code>LOS (TRUNK)</code></td><td>CR, SA</td><td>ไม่มีแสงเข้าที่ Trunk</td><td>มี Alarm ที่ช่วง Fiber ต้นทางหรือไม่</td></tr>
+          <tr><td><code>LOS-O</code></td><td>MN, NSA</td><td>สัญญาณควบคุม (OSC) ขาเข้าต่ำกว่าเกณฑ์</td><td>มี LOS-P ด้วยหรือไม่</td></tr>
+          <tr><td><code>LOF, OTUK-LOF (TRUNK)</code></td><td>CR, SA</td><td>จับเฟรมข้อมูลไม่ได้ อาจมาจาก Fiber หรือการตั้งค่าอีกฝั่ง</td><td>อีกฝั่งมี Alarm อะไร</td></tr>
+          <tr><td><code>SF (TRUNK)</code></td><td>NA, NSA</td><td>Bit Error เกินเกณฑ์สัญญาณใช้ไม่ได้</td><td>แจ้ง T2 แม้ไม่ขึ้นเป็น Alarm</td></tr>
+          <tr><td><code>SD (TRUNK)</code></td><td>NA, NSA</td><td>Bit Error สูง สัญญาณเริ่มเสื่อม</td><td>เกิดซ้ำหรือนานแค่ไหน</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>กำลังแสงและการ์ดขยาย</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Alarm</th><th>ระดับ</th><th>ความหมาย</th><th>ดูต่อ</th></tr></thead>
+        <tbody>
+          <tr><td><code>OPWR-LFAIL</code></td><td>CR, SA</td><td>กำลังแสงต่ำกว่าเกณฑ์ล้มเหลว</td><td>Node ต้นทางมี LOS หรือไม่</td></tr>
+          <tr><td><code>OPWR-HFAIL</code></td><td>CR, SA</td><td>กำลังแสงขาออกสูงกว่าเกณฑ์ล้มเหลว</td><td>การ์ดและ Port ไหน</td></tr>
+          <tr><td><code>OPWR-LDEG, OPWR-HDEG</code></td><td>MN, NSA</td><td>กำลังแสงเริ่มต่ำหรือสูงเกิน</td><td>กลายเป็น LFAIL หรือ HFAIL หรือไม่</td></tr>
+          <tr><td><code>GAIN-LFAIL, GAIN-HFAIL</code></td><td>CR, SA</td><td>อัตราขยายผิดจากค่าที่ตั้งไว้มาก</td><td>มี EQPT ที่การ์ดเดียวกันหรือไม่</td></tr>
+          <tr><td><code>GAIN-LDEG, GAIN-HDEG</code></td><td>MN, NSA</td><td>อัตราขยายเริ่มผิดจากค่าที่ตั้งไว้</td><td>กลายเป็น LFAIL หรือ HFAIL หรือไม่</td></tr>
+          <tr><td><code>APC-CORR-SKIPPED</code></td><td>MN, NSA</td><td>ระบบไม่ปรับกำลังแสงให้ เพราะต้องปรับเกิน 3 dB</td><td>เพิ่งมีเหตุที่ Fiber หรือไม่</td></tr>
+          <tr><td><code>APC-DISABLED</code></td><td>MN, NSA</td><td>ระบบนับจำนวนช่องสัญญาณได้ไม่แน่นอน</td><td>มี EQPT, IMPROPRMVL หรือ MEA หรือไม่</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>อุปกรณ์ ไฟ และการจัดการ</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Alarm</th><th>ระดับ</th><th>ความหมาย</th><th>ดูต่อ</th></tr></thead>
+        <tbody>
+          <tr><td><code>EQPT</code></td><td>CR, SA</td><td>Hardware ของการ์ดเสีย</td><td>Slot ไหน การ์ดอะไร</td></tr>
+          <tr><td><code>IMPROPRMVL</code></td><td>CR, SA</td><td>การ์ดหรือ SFP หลุด หรือถูกถอดผิดขั้นตอน</td><td>มีคนทำงานหน้างานหรือไม่</td></tr>
+          <tr><td><code>FAN</code></td><td>CR, SA</td><td>ชุดพัดลมทำงานไม่ครบ เสี่ยงร้อนเกิน</td><td>มี HITEMP ตามมาหรือไม่</td></tr>
+          <tr><td><code>HITEMP (NE)</code></td><td>CR, SA</td><td>อุณหภูมิ Shelf เกิน 50 °C</td><td>แอร์หรือไฟของสถานีมีปัญหาหรือไม่</td></tr>
+          <tr><td><code>EHIBATVG, ELWBATVG</code></td><td>MJ, SA</td><td>แรงดันไฟ DC สูงหรือต่ำเกินเกณฑ์</td><td>สถานีไฟดับหรือไม่</td></tr>
+          <tr><td><code>PWR-FAIL-A</code></td><td>MN, NSA</td><td>ไฟจากจุดต่อ A ไม่เข้า</td><td>ไฟอีกชุดยังปกติหรือไม่</td></tr>
+          <tr><td><code>CARLOSS (EQPT)</code></td><td>MJ, SA</td><td>Node กับเครื่อง CTC ขาดการเชื่อมต่อ LAN</td><td>Node อื่นยังเห็นอยู่หรือไม่</td></tr>
+          <tr><td><code>EOC</code></td><td>MN, NSA</td><td>ช่องสื่อสารสำหรับจัดการอุปกรณ์ขาด</td><td>มี LOS ที่ช่วงเดียวกันหรือไม่</td></tr>
+          <tr><td><code>SYNCPRI (NE-SREF)</code></td><td>MJ</td><td>แหล่งสัญญาณนาฬิกาหลักหาย</td><td>เกิดหลาย Node หรือไม่</td></tr>
+          <tr><td><code>SFTWDOWN</code></td><td>MN, NSA</td><td>การ์ดควบคุมกำลังโหลด Software</td><td>หายเองหรือค้าง</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>5. วิเคราะห์เมื่อ Alarm ขึ้นหลายตัวพร้อมกัน</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>สิ่งที่เห็น</th><th>น่าสงสัยอะไร</th></tr></thead>
+        <tbody>
+          <tr><td><code>LOS (OTS)</code> หรือ <code>LOS-P</code> คู่กับ <code>LOS-O</code> ช่วงเดียวกัน</td><td>Fiber ช่วงนั้นขาดหรือหลุด</td></tr>
+          <tr><td><code>LOS-O</code> อย่างเดียว</td><td>ปัญหาที่ OSC สัญญาณหลักอาจยังใช้ได้</td></tr>
+          <tr><td><code>LOS-P (OCH)</code> ช่องเดียว</td><td>ต้นทางของช่องนั้น ไม่ใช่ Fiber ทั้งเส้น</td></tr>
+          <tr><td><code>FDI</code> หรือ <code>OTUK-AIS</code></td><td>เหตุจริงอยู่ที่อื่น ให้ดูต้นทาง</td></tr>
+          <tr><td><code>OTUK-BDI</code></td><td>อีกฝั่งรับสัญญาณจากเราไม่ได้ ให้ดู Alarm ฝั่งนั้น</td></tr>
+          <tr><td><code>EQPT</code>, <code>IMPROPRMVL</code> พร้อม <code>APC-DISABLED</code></td><td>เริ่มที่การ์ด ไม่ใช่ APC</td></tr>
+          <tr><td>Node หายจาก CTC + Node ข้างเคียงขึ้น LOS</td><td>ไฟดับทั้งสถานี หรือ Fiber ขาด</td></tr>
+          <tr><td>Node หายจาก CTC แต่ Node ข้างเคียงปกติ</td><td>เส้นทางจัดการอุปกรณ์ขาด บริการอาจยังใช้ได้</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>6. เช็กลิสต์ข้อมูลที่ต้องจดก่อนส่งเคส &amp; แหล่งอ้างอิง</h2>
+    <ul class="chk">
+      <li><input type="checkbox"> เวลาที่ Alarm ขึ้น และเวลาที่ T1 เห็น</li>
+      <li><input type="checkbox"> ชื่อ Node, Shelf, Slot และ Port</li>
+      <li><input type="checkbox"> ชื่อ Alarm (Cond) และตำแหน่ง (Object)</li>
+      <li><input type="checkbox"> Sev, ST และ SA</li>
+      <li><input type="checkbox"> Alarm อื่นที่ขึ้นใกล้เคียงและ Node ไหน</li>
+      <li><input type="checkbox"> ภาพหน้าจอ Alarms และ Conditions (เก็บตั้งแต่ต้น History จำกัด)</li>
+      <li><input type="checkbox"> บริการหรือ Circuit ที่กระทบ</li>
+      <li><input type="checkbox"> แจ้งใครไปแล้ว เวลาไหน ได้คำตอบว่าอะไร</li>
+    </ul>
+    <div class="note"><strong>แหล่งอ้างอิง:</strong> Cisco ONS 15454 DWDM Troubleshooting &amp; Reference Guides (Release 8.5 / 9.6), Field Notice FN-63849 (TNC-E), และไฟล์จาก FORTH (รายงานเคส CM จ.215-2566, Service 10G &amp; PE ปี 70, Services IP-Core 100G บ.84)</div>
+  </div>
+</body>
+</html>
