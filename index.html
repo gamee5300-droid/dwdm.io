@@ -2,33 +2,90 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <title>รวมวิธีเช็คงาน</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คู่มือเช็กงาน DWDM</title>
   <style>
-    body { font-family: sans-serif; max-width: 750px; margin: 40px auto; padding: 20px; line-height: 1.6; background: #f4f4f9; color: #333; }
-    .card { background: #fff; padding: 20px; border-radius: 8px; margin-bottom: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    h1 { color: #222; }
-    h2 { margin-top: 0; color: #0066cc; }
+    :root { --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+    h2 { margin: 0 0 12px; font-size: 1.15rem; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); word-break: break-word; }
+    th { color: var(--muted); font-weight: 600; }
+    code { background: #0f172a; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .kv { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .kv span { display: block; font-size: 0.8rem; color: var(--muted); }
+    .zones { display: flex; flex-wrap: wrap; gap: 8px; }
+    .zone { background: #0f172a; border: 1px solid var(--accent); color: var(--accent); padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; }
+    a { color: var(--accent); }
   </style>
 </head>
 <body>
-  <h1>รวมวิธีเช็คงาน</h1>
+  <h1>คู่มือเช็กงาน (DWDM)</h1>
+  <div class="sub">สรุปข้อมูลเข้าระบบ การตั้งค่า IPv4 ผู้ติดต่อ และเขตที่ต้องดูแล</div>
 
   <div class="card">
-    <h2>1. วิธีเช็คตัวที่ 1 (แก้ชื่อหัวข้อตรงนี้)</h2>
-    <ol>
-      <li>ขั้นตอนแรก: เปิดหน้าโปรแกรมหรืออุปกรณ์...</li>
-      <li>ขั้นตอนที่สอง: ตรวจสอบค่าตรงช่อง...</li>
-      <li><b>สิ่งที่ควรเห็น:</b> ถ้าขึ้นสถานะปกติถือว่าผ่าน</li>
-    </ol>
+    <h2>1. ข้อมูลเข้าระบบ (Password)</h2>
+    <table>
+      <thead>
+        <tr><th>ระบบ</th><th>ลิงก์ / หมายเหตุ</th><th>User</th><th>Password</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CTC</strong></td>
+          <td>-</td>
+          <td><code>CISCO15</code></td>
+          <td><code>otbu+1</code></td>
+        </tr>
+        <tr>
+          <td><strong>NetkaView</strong></td>
+          <td><a href="https://10.229.193.28/nksnms/login.aspx" target="_blank" rel="noopener">10.229.193.28/nksnms/login.aspx</a></td>
+          <td><code>admin</code></td>
+          <td><code>netkaview@123</code></td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 
   <div class="card">
-    <h2>2. วิธีเช็คตัวที่ 2 (แก้ชื่อหัวข้อตรงนี้)</h2>
-    <ol>
-      <li>ขั้นตอนแรก...</li>
-      <li>ขั้นตอนที่สอง...</li>
-    </ol>
+    <h2>2. ตั้งค่า IPv4 (Notebook ส่วนตัว)</h2>
+    <p class="sub" style="margin-bottom:12px;">Settings &gt; Network &amp; Internet &gt; IP assignment</p>
+    <div class="grid">
+      <div class="kv"><span>Gateway</span><code>10.229.200.1</code></div>
+      <div class="kv"><span>Subnet Mask</span><code>255.255.255.0</code> (/24)</div>
+      <div class="kv"><span>Preferred DNS</span><code>10.229.194.5</code></div>
+      <div class="kv"><span>Alternate DNS</span><code>10.229.194.6</code></div>
+    </div>
   </div>
 
+  <div class="card">
+    <h2>3. รายชื่อติดต่อฝั่งฟอร์ท (Forth)</h2>
+    <table>
+      <thead><tr><th>ชื่อ</th><th>เบอร์โทร</th><th>หมายเหตุ</th></tr></thead>
+      <tbody>
+        <tr><td>คม</td><td><a href="tel:0824718520">082-471-8520</a></td><td>ติดต่อเบื้องต้น</td></tr>
+        <tr><td>อู๋</td><td><a href="tel:0955394105">095-539-4105</a></td><td>ติดต่อเบื้องต้น</td></tr>
+        <tr><td>พี่ย้ง</td><td><a href="tel:0917729750">091-772-9750</a></td><td>สำรอง (ถ้าติดต่อใครไม่ได้)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>4. เขตที่ต้องเช็กในงานนี้</h2>
+    <div class="zones">
+      <span class="zone">DC</span>
+      <span class="zone">DRC</span>
+      <span class="zone">N3</span>
+      <span class="zone">NE3</span>
+      <span class="zone">C1</span>
+      <span class="zone">C2</span>
+      <span class="zone">C3</span>
+      <span class="zone">S1</span>
+    </div>
+  </div>
 </body>
 </html>
