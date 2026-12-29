@@ -3,11 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ข้อมูลเข้าสู่ระบบ</title>
+  <title>คู่มือเช็กงาน DWDM</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; }
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+      --hl-bg: rgba(250, 204, 21, 0.22);
+      --hl-border: #facc15;
+      --hl-text: #fef08a;
+    }
     * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 32px auto; padding: 0 16px; background: var(--bg); color: var(--text); line-height: 1.65; }
     h1 { margin: 0 0 8px; font-size: 1.6rem; }
     .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
@@ -16,17 +26,31 @@
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); word-break: break-word; }
     th { color: var(--muted); font-weight: 600; }
     code { background: #0f172a; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border); }
+    mark.hl {
+      background: var(--hl-bg);
+      color: var(--hl-text);
+      border-bottom: 2px solid var(--hl-border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
     .kv { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
     .kv span { display: block; font-size: 0.8rem; color: var(--muted); }
     .zones { display: flex; flex-wrap: wrap; gap: 8px; }
     .zone { background: #0f172a; border: 1px solid var(--accent); color: var(--accent); padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; }
+    .steps { margin: 0; padding-left: 20px; }
+    .steps li { margin-bottom: 8px; }
+    .meta-box { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+    .dirs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .dir { padding: 4px 10px; border-radius: 6px; background: #0f172a; border: 1px solid var(--border); font-size: 0.85rem; }
+    .dir.alert { border-color: #f87171; color: #fca5a5; font-weight: 700; }
     a { color: var(--accent); }
   </style>
 </head>
 <body>
   <h1>คู่มือเช็กงาน (DWDM)</h1>
-  <div class="sub">สรุปข้อมูลเข้าระบบ การตั้งค่า IPv4 ผู้ติดต่อ และเขตที่ต้องดูแล</div>
+  <div class="sub">สรุปข้อมูลเข้าระบบ การตั้งค่า IPv4 ผู้ติดต่อ เขตที่ต้องดูแล และวิธีเช็กเบื้องต้น</div>
 
   <div class="card">
     <h2>1. ข้อมูลเข้าระบบ (Password)</h2>
@@ -67,8 +91,8 @@
     <table>
       <thead><tr><th>ชื่อ</th><th>เบอร์โทร</th><th>หมายเหตุ</th></tr></thead>
       <tbody>
-        <tr><td>พี่คม</td><td><a href="tel:0824718520">082-471-8520</a></td><td>ติดต่อเบื้องต้น</td></tr>
-        <tr><td>พี่อู๋</td><td><a href="tel:0955394105">095-539-4105</a></td><td>ติดต่อเบื้องต้น</td></tr>
+        <tr><td>คม</td><td><a href="tel:0824718520">082-471-8520</a></td><td>ติดต่อเบื้องต้น</td></tr>
+        <tr><td>อู๋</td><td><a href="tel:0955394105">095-539-4105</a></td><td>ติดต่อเบื้องต้น</td></tr>
         <tr><td>พี่ย้ง</td><td><a href="tel:0917729750">091-772-9750</a></td><td>สำรอง (ถ้าติดต่อใครไม่ได้)</td></tr>
       </tbody>
     </table>
@@ -86,6 +110,30 @@
       <span class="zone">C3</span>
       <span class="zone">S1</span>
     </div>
+  </div>
+
+  <div class="card">
+    <h2>5. วิธีเช็กเบื้องต้น (Example Node)</h2>
+    <div class="meta-box">
+      <strong>Example Node ที่มีปัญหา:</strong> <code>Node C1-SB1-M6-R</code>
+    </div>
+    <ol class="steps">
+      <li>ดูตัวที่มีปัญหาอยู่ตรง <strong>Shelf 1</strong> ที่เป็นสีแดง ให้กดเข้าดูได้เลย</li>
+      <li>การ์ดที่มีปัญหาคือตรง <strong>Slot 2 (20SMR FS)</strong> ให้ดูตรง <mark class="hl">Provisioning &gt; Optical Line &gt; Parameters</mark></li>
+      <li>เข้ามาแล้วพบ Line Port 6 ค่า <mark class="hl">Power -50 (ไม่ได้รับ Power)</mark></li>
+      <li>กลับไปที่หน้าแรกหรือหน้า Node แล้วไปเช็ก Link Service ที่ <strong>Maintenance &gt; DWDM &gt; WDM SPAN CHECK</strong></li>
+      <li>ดูทิศทางที่มีปัญหา (A / B / C / D / E) — พบว่า <strong>A</strong> มีปัญหา <strong>Fiber High Loss</strong>
+        <div class="dirs">
+          <span class="dir alert">A (High Loss)</span>
+          <span class="dir">B</span>
+          <span class="dir">C</span>
+          <span class="dir">D</span>
+          <span class="dir">E</span>
+        </div>
+      </li>
+      <li>ดูจากค่า <strong>Min / Max</strong> และ <strong>Meas</strong> (Span Loss ปัจจุบัน) โดย Resolution คือห้ามเกินบวกลบค่า Min/Max เช่น <mark class="hl">Min 20.5 Max 24.5 Meas 28 Resolution 2.5</mark></li>
+      <li>สรุปผล: <mark class="hl">ค่า Meas เกิน ทำให้เกิดอาการ Loss of Signal</mark></li>
+    </ol>
   </div>
 </body>
 </html>
