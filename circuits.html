@@ -1,1 +1,260 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ค้นหา Node & วงจร DWDM</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --border:#334155; --danger:#f87171; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 1120px; margin: 24px auto; padding: 0 16px; background: var(--bg); color: var(--text); line-height: 1.5; }
+    a { color: var(--accent); }
+    .top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    input, select { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font-size: 0.95rem; }
+    input { flex: 1; min-width: 240px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+    .table-wrap { overflow-x: auto; max-height: 62vh; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { position: sticky; top: 0; background: #0b1220; color: var(--accent); }
+    .no-prot { color: #fca5a5; font-weight: 700; }
+    .warn { background: rgba(248,113,113,0.14); border: 1px solid rgba(248,113,113,0.5); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a href="./index.html">← กลับหน้าหลัก</a>
+    <h1 style="margin:0; font-size:1.45rem;">ค้นหา Node (99) & วงจร (80)</h1>
+  </div>
+  <div class="warn">
+    <strong>คำเตือน:</strong> <code>10G_ID19</code> กับ <code>100G_ID19</code> เป็นคนละวงจร · ข้อมูลคำนวณจากไฟล์ ยังไม่ได้ยืนยันกับระบบจริง · เส้นที่ระบุสำรองบางจุดซ้ำเส้นเดิม (เช่น PE15, PE29) · สฟฟ.พนมสารคาม (10.10.5.209) รอ FORTH ยืนยันเส้นทาง
+  </div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="ค้นหาชื่อ Node, IP, 100G_ID, 10G_ID, PE, สถานี...">
+    <select id="mode">
+      <option value="nodes">ตาราง Node กับวงจรที่กระทบ</option>
+      <option value="circuits">ตารางรายชื่อวงจร (80)</option>
+    </select>
+    <label style="display:flex;align-items:center;gap:6px;font-size:0.9rem;">
+      <input id="onlyNoProt" type="checkbox"> เฉพาะวงจรที่ไม่มีเส้นสำรอง
+    </label>
+  </div>
+  <div class="card">
+    <div id="count" style="color:var(--muted);font-size:0.88rem;margin-bottom:8px;"></div>
+    <div class="table-wrap"><table id="tbl"></table></div>
+  </div>
 
+<script>
+const NODES = [
+  ["สนญ.กฟภ. อาคาร 3 ชั้น 9 (อสก.3)","10.10.4.2","100G_ID1, 100G_ID3, 100G_ID5, 100G_ID7, 100G_ID9, 100G_ID11, 100G_ID26, 100G_ID28, 10G_ID21, 10G_ID25, 10G_ID34, 10G_ID37, 10G_ID40, 10G_ID46, PE1","10G_ID38, 10G_ID49, PE2, PE3, PE4, PE7, PE9, PE12"],
+  ["สนญ.กฟภ. ศสฟ.(SMC)","10.10.4.10","100G_ID2, 100G_ID4, 100G_ID6, 100G_ID8, 100G_ID10, 100G_ID12, 10G_ID22, 10G_ID26, 10G_ID35, 10G_ID36, 10G_ID41, 10G_ID45, 10G_ID49","PE3, PE12"],
+  ["ศจฟ.กฟก.1(อยุธยา)","10.10.4.18","100G_ID4, 100G_ID7, 100G_ID8, 100G_ID11, 100G_ID21, 100G_ID22, 100G_ID23, 100G_ID24, 100G_ID25, 10G_ID20, 10G_ID23, 10G_ID24, 10G_ID25, 10G_ID26, 10G_ID39, PE3, PE5, PE6","10G_ID21, 10G_ID22, 10G_ID34, 10G_ID35, 10G_ID36, 10G_ID37, 10G_ID38, 10G_ID40, 10G_ID46, PE2, PE7, PE8, PE9, PE22, PE26"],
+  ["ศจฟ.กฟก.2(ชลบุรี)","10.10.4.26","100G_ID11, 100G_ID12, 100G_ID23, 100G_ID25, 100G_ID26, 10G_ID36, 10G_ID37, 10G_ID38, 10G_ID39, PE13, PE14, PE15","10G_ID35, PE10, PE11, PE12, PE16, PE17, PE18, PE19, PE20, PE21"],
+  ["ศจฟ.กฟก.3(นครปฐม)","10.10.4.34","100G_ID2, 100G_ID5, 100G_ID8, 100G_ID9, 100G_ID10, 100G_ID24, 100G_ID27, 100G_ID28, 10G_ID40, 10G_ID41, 10G_ID42, 10G_ID43, PE27, PE28, PE29","10G_ID21, 10G_ID22, 10G_ID25, 10G_ID26, 10G_ID44, 10G_ID45, 10G_ID46, 10G_ID49, PE1, PE4, PE23, PE24, PE25, PE26"],
+  ["กฟจ.สุพรรณบุรี","10.10.4.42","100G_ID2, 10G_ID19, 10G_ID23, 10G_ID42, 10G_ID44, PE22, PE23, PE24","10G_ID20, 10G_ID21, 10G_ID22, 10G_ID25, 10G_ID26, 10G_ID40, 10G_ID46, PE5, PE25, PE26, PE27, PE28"],
+  ["กฟน.3(ลพบุรี)","10.10.4.82","100G_ID1, 100G_ID2, 10G_ID19, 10G_ID20, 10G_ID21, 10G_ID22","10G_ID23, PE5, PE6, PE22"],
+  ["กฟฉ.3(นครราชสีมา)","10.10.4.130","100G_ID3, 100G_ID4, 10G_ID24, 10G_ID34, 10G_ID35, 10G_ID38","10G_ID39, PE7, PE8"],
+  ["ศจฟ.กฟต.1 / กฟจ.เพชรบุรี","10.10.4.138","100G_ID5, 100G_ID6, 10G_ID43, 10G_ID44, 10G_ID45, 10G_ID46, 10G_ID48","10G_ID49"],
+  ["กฟจ.ประจวบคีรีขันธ์","10.10.4.146","10G_ID49","10G_ID48"],
+  ["กฟจ.ชุมพร","10.10.4.154","10G_ID48","10G_ID49"],
+  ["Data Center 1","10.10.4.194","100G_ID1, 100G_ID3, 100G_ID5, 100G_ID7, 100G_ID9, 100G_ID11, 100G_ID13, 8x10GE_ID15, 2x8FC_ID16, 100G_ID19","100G_ID14, 8x10GE_ID17, 2x8FC_ID18, 100G_ID20"],
+  ["Data Center 2","10.10.4.202","100G_ID2, 100G_ID4, 100G_ID6, 100G_ID8, 100G_ID10, 100G_ID12, 100G_ID14, 8x10GE_ID17, 2x8FC_ID18, 100G_ID20","100G_ID13, 8x10GE_ID15, 2x8FC_ID16, 100G_ID19"],
+  ["DR Center 1","10.10.4.210","100G_ID13, 2x8FC_ID16, 8x10GE_ID17, 100G_ID19, 100G_ID21, 100G_ID25, 100G_ID27","100G_ID14, 8x10GE_ID15, 2x8FC_ID18, 100G_ID20"],
+  ["DR Center 2","10.10.4.218","100G_ID14, 8x10GE_ID15, 2x8FC_ID18, 100G_ID20, 100G_ID22, 100G_ID26, 100G_ID28","100G_ID13, 2x8FC_ID16, 8x10GE_ID17, 100G_ID19"],
+  ["กฟจ.ชัยนาท","10.10.5.34","-","10G_ID19, 10G_ID22"],
+  ["กฟอ.อินทร์บุรี","10.10.5.36","-","10G_ID19, 10G_ID22"],
+  ["สฟฟ.อ่างทอง1","10.10.5.37","100G_ID2","10G_ID19, 10G_ID20, 10G_ID21, 10G_ID23, PE5, PE22"],
+  ["สฟฟ.หันคา","10.10.5.38","-","10G_ID19, 10G_ID22"],
+  ["กฟส.สามชุก","10.10.5.49","-","10G_ID19, 10G_ID22"],
+  ["สฟฟ.ปากช่อง1","10.10.5.193","100G_ID4","10G_ID35, 10G_ID38, 10G_ID39, PE7, PE8"],
+  ["สฟฟ.ปากช่อง1(2)","10.10.5.194","-","10G_ID24, 10G_ID34"],
+  ["กฟส.สีคิ้ว(1)","10.10.5.195","100G_ID4","10G_ID35, 10G_ID38, 10G_ID39, PE7, PE8"],
+  ["กฟส.สีคิ้ว(2)","10.10.5.196","-","10G_ID24, 10G_ID34"],
+  ["กฟย.นาดี","10.10.5.197","100G_ID3","10G_ID24, 10G_ID34, 10G_ID35, 10G_ID38, 10G_ID39, PE7, PE8"],
+  ["กฟย.วังน้ำเขียว","10.10.5.198","100G_ID3","10G_ID24, 10G_ID34, 10G_ID35, 10G_ID38, 10G_ID39, PE7, PE8"],
+  ["กฟส.ปักธงชัย","10.10.5.199","100G_ID3","10G_ID24, 10G_ID34, 10G_ID35, 10G_ID38, 10G_ID39, PE7, PE8"],
+  ["สฟฟ.นนทรี","10.10.5.200","100G_ID3, 100G_ID11, 100G_ID23, 100G_ID25, 10G_ID39, PE8, PE9, PE10, PE11","10G_ID24, 10G_ID34, 10G_ID35, 10G_ID36, 10G_ID37, 10G_ID38, PE2, PE7, PE20, PE21"],
+  ["กฟจ.สระบุรี","10.10.5.201","100G_ID1, 100G_ID4, PE6, PE7, PE8","10G_ID22, 10G_ID24, 10G_ID34, 10G_ID35, 10G_ID38, 10G_ID39"],
+  ["สฟฟ.บางขันธ์","10.10.5.202","100G_ID4","10G_ID22, 10G_ID26, 10G_ID35, 10G_ID36, PE3"],
+  ["สฟฟ.บางพระครู","10.10.5.203","100G_ID4","10G_ID22, 10G_ID24, 10G_ID34, 10G_ID35, 10G_ID38, 10G_ID39, PE6, PE7, PE8"],
+  ["สฟฟ.หนองปลิง","10.10.5.204","100G_ID11, 100G_ID23, 100G_ID25","10G_ID24, 10G_ID36, 10G_ID37, 10G_ID39, PE2, PE8, PE9"],
+  ["สฟฟ.นครนายก1","10.10.5.205","100G_ID11, 100G_ID23, 100G_ID25","10G_ID24, 10G_ID36, 10G_ID37, 10G_ID39, PE2, PE8, PE9"],
+  ["สฟฟ.ปราจีนบุรี1","10.10.5.206","100G_ID11, 100G_ID23, 100G_ID25","10G_ID24, 10G_ID36, 10G_ID37, 10G_ID39, PE2, PE8, PE9"],
+  ["สฟฟ.มวกเหล็ก(1)","10.10.5.207","100G_ID4","10G_ID35, 10G_ID38, 10G_ID39, PE7, PE8"],
+  ["สฟฟ.มวกเหล็ก(2)","10.10.5.208","-","10G_ID24, 10G_ID34"],
+  ["สฟฟ.พนมสารคาม","10.10.5.209","100G_ID11","10G_ID34, 10G_ID35, 10G_ID37*, 10G_ID38*, 10G_ID39, PE2, PE7, PE9, PE10, PE11, PE20, PE21"],
+  ["สฟฟ.ธัญบุรี","10.10.5.210","100G_ID1, 100G_ID3, 100G_ID26","10G_ID34, 10G_ID37, 10G_ID38, PE2, PE7, PE9, PE12"],
+  ["สฟฟ.องค์รักษ์(1)","10.10.5.211","100G_ID1, 100G_ID3, 100G_ID26, PE2, PE7, PE9, PE12","10G_ID34, 10G_ID37, 10G_ID38"],
+  ["สฟฟ.องค์รักษ์(2)","10.10.5.212","100G_ID12","10G_ID35, 10G_ID36, PE12"],
+  ["สฟฟ.คลองขวาง(1)","10.10.5.213","100G_ID26","10G_ID34, 10G_ID37, 10G_ID38, PE2, PE7, PE9, PE12"],
+  ["สฟฟ.คลองขวาง(2)","10.10.5.214","100G_ID12","10G_ID35, 10G_ID36, PE12"],
+  ["สฟฟ.รังสิตใต้","10.10.5.215","100G_ID12","10G_ID35, 10G_ID36, PE12"],
+  ["สฟฟ.แกลง1","10.10.5.216","100G_ID23, 100G_ID25, PE18, PE19, PE20","10G_ID36, 10G_ID37, 10G_ID38, 10G_ID39, PE10, PE11, PE14, PE16, PE17, PE21"],
+  ["กฟอ.เมืองพัทยา","10.10.5.217","PE15, PE16","PE13, PE14, PE17, PE18, PE19"],
+  ["สฟฟ.ฉะเชิงเทรา1","10.10.5.218","100G_ID11, 100G_ID26, PE11, PE12, PE13","10G_ID34, 10G_ID35, 10G_ID37, 10G_ID38, 10G_ID39, PE2, PE7, PE9, PE10, PE20, PE21"],
+  ["สฟฟ.คลองใหม่","10.10.5.219","100G_ID12","10G_ID35, 10G_ID36, PE12"],
+  ["กฟส.บ้านบึง","10.10.5.220","100G_ID23, 100G_ID25","10G_ID36, 10G_ID37, 10G_ID38, 10G_ID39, PE10, PE11, PE14, PE16, PE17, PE18, PE19, PE20, PE21"],
+  ["กฟย.หนองใหญ่","10.10.5.221","100G_ID23, 100G_ID25","10G_ID36, 10G_ID37, 10G_ID38, 10G_ID39, PE10, PE11, PE14, PE16, PE17, PE18, PE19, PE20, PE21"],
+  ["สฟฟ.ระยอง3","10.10.5.222","PE16, PE17, PE18","PE14, PE19"],
+  ["สฟฟ.เขาไม้แก้ว","10.10.5.223","-","PE14, PE16, PE17, PE18, PE19"],
+  ["สฟฟ.สระแก้ว","10.10.5.224","100G_ID23, 100G_ID25","10G_ID36, 10G_ID37, 10G_ID38, 10G_ID39, PE10, PE11, PE20, PE21"],
+  ["สฟฟ.วังน้ำเย็น","10.10.5.225","100G_ID23, 100G_ID25, PE10, PE21","10G_ID36, 10G_ID37, 10G_ID38, 10G_ID39, PE11, PE20"],
+  ["สฟฟ.โป่งน้ำร้อน","10.10.5.226","100G_ID23, 100G_ID25","10G_ID36, 10G_ID39, PE10, PE11, PE20, PE21"],
+  ["สฟฟ.จันทบุรี","10.10.5.227","100G_ID23, 100G_ID25, PE20, PE21","10G_ID36, 10G_ID37, 10G_ID38, 10G_ID39, PE10, PE11"],
+  ["สฟฟ.ชลบุรี1","10.10.5.228","-","PE13"],
+  ["กฟฟ.รังสิต","10.10.5.229","100G_ID5, 100G_ID7, 100G_ID9, 100G_ID11, 100G_ID22, 100G_ID26, 100G_ID28, PE1, PE2, PE3, PE4","10G_ID21, 10G_ID25, 10G_ID34, 10G_ID37, 10G_ID38, 10G_ID40, 10G_ID46, PE7, PE9, PE26"],
+  ["สฟฟ.บ้านบึง1","10.10.5.230","100G_ID23, 100G_ID25, PE14, PE17, PE19","PE10, PE11, PE16, PE18, PE20, PE21"],
+  ["กฟฟ.รังสิต(2)","10.10.5.231","100G_ID28","-"],
+  ["สฟฟ.ปราจีนบุรี(ILA2)","10.10.5.232","100G_ID3","-"],
+  ["สฟฟ.นครนายก1(ILA2)","10.10.5.233","100G_ID1","-"],
+  ["กฟอ.บางเลน / สฟฟ.บางเลน","10.10.6.1","100G_ID2, 100G_ID8, 100G_ID10","10G_ID22, 10G_ID26, 10G_ID41, 10G_ID45"],
+  ["กฟจ.ปทุมธานี","10.10.6.2","100G_ID2, 100G_ID8, 100G_ID10","10G_ID22, 10G_ID26, 10G_ID41, 10G_ID45"],
+  ["กฟอ.บางปลาม้า","10.10.6.3","-","10G_ID21, 10G_ID22, 10G_ID25, 10G_ID26, 10G_ID40, 10G_ID42, 10G_ID44, PE23, PE24, PE25, PE26, PE27, PE28"],
+  ["สฟฟ.สองพี่น้อง","10.10.6.4","-","10G_ID21, 10G_ID22, 10G_ID25, 10G_ID26, 10G_ID40, 10G_ID42, 10G_ID44, PE23, PE24, PE25, PE26, PE27, PE28"],
+  ["สฟฟ.กำแพงแสน","10.10.6.5","100G_ID8, 100G_ID24, 100G_ID27","10G_ID21, 10G_ID22, 10G_ID25, 10G_ID26, 10G_ID40, 10G_ID42, 10G_ID44, PE23, PE24, PE25, PE26, PE27, PE28"],
+  ["สฟฟ.บางปลาม้า","10.10.6.6","-","10G_ID20, 10G_ID23, 10G_ID25, 10G_ID26, 10G_ID40, 10G_ID46, PE5, PE22, PE26"],
+  ["สฟฟ.นครปฐม1","10.10.6.7","-","10G_ID43, 10G_ID44, 10G_ID45, 10G_ID46, 10G_ID49"],
+  ["สฟฟ.ไทรน้อย","10.10.6.8","100G_ID28","10G_ID21, 10G_ID25, 10G_ID40, 10G_ID46, 10G_ID49, PE1, PE4"],
+  ["สฟฟ.สมุทรสงคราม(ILA)","10.10.6.9","-","10G_ID43, 10G_ID44, 10G_ID45, 10G_ID46, 10G_ID49"],
+  ["กฟอ.ชะอำ","10.10.6.11","-","10G_ID48, 10G_ID49"],
+  ["กฟอ.ปราณบุรี","10.10.6.12","-","10G_ID48, 10G_ID49"],
+  ["สฟฟ.บางสะพาน2(2)","10.10.6.13","-","10G_ID48, 10G_ID49"],
+  ["กฟย.ปะทิว(2)","10.10.6.14","-","10G_ID48, 10G_ID49"],
+  ["สฟฟ.บางเลน","10.10.6.19","100G_ID8, 100G_ID24, 100G_ID27, PE23, PE25, PE26, PE27","PE24, PE28"],
+  ["สฟฟ.กระทุ่มแบน1","10.10.6.20","100G_ID5, 100G_ID9, PE4, PE29","PE1, PE26"],
+  ["สฟฟ.เสนา","10.10.6.21","100G_ID8, 100G_ID21, 100G_ID24, 100G_ID25, 100G_ID27, PE5, PE22, PE26","-"],
+  ["สฟฟ.ไทรน้อย(2)","10.10.6.22","100G_ID5, 100G_ID9","PE1, PE4, PE26"],
+  ["สฟฟ.ศาลายา(2)","10.10.6.23","100G_ID5, 100G_ID9","-"],
+  ["สฟฟ.สมุทรสาคร4","10.10.6.65","100G_ID6","10G_ID41, 10G_ID45, 10G_ID49"],
+  ["สฟฟ.ศาลายา","10.10.6.66","100G_ID6","10G_ID41, 10G_ID45, 10G_ID49"],
+  ["กฟอ.ลาดหลุมแก้ว","10.10.6.67","100G_ID6","10G_ID41, 10G_ID45, 10G_ID49"],
+  ["สฟฟ.บ้านโป่ง2","10.10.6.68","100G_ID2, 100G_ID5, PE24, PE25, PE28","10G_ID41, 10G_ID42, 10G_ID43, 10G_ID44, 10G_ID46, PE23, PE27"],
+  ["สฟฟ.อู่ทอง","10.10.6.69","100G_ID2","10G_ID42, 10G_ID44, 10G_ID46, PE23, PE24, PE25, PE27, PE28"],
+  ["คลังพัสดุกาญจนบุรี","10.10.6.70","100G_ID2","10G_ID42, 10G_ID44, 10G_ID46, PE23, PE24, PE25, PE27, PE28"],
+  ["สฟฟ.สมุทรสงคราม(ROADM)","10.10.6.71","100G_ID6","10G_ID41, 10G_ID45, 10G_ID49"],
+  ["สฟฟ.ปราณบุรี","10.10.6.72","-","10G_ID48"],
+  ["กฟอ.บางสะพาน","10.10.6.73","-","10G_ID48, 10G_ID49"],
+  ["กฟส.ท่าแซะ","10.10.6.76","-","10G_ID48"],
+  ["สฟฟ.โพธาราม","10.10.6.77","100G_ID5","10G_ID43, 10G_ID44, 10G_ID46"],
+  ["สฟฟ.ปากท่อ","10.10.6.78","100G_ID5","10G_ID43, 10G_ID44, 10G_ID46"],
+  ["กฟส.บางแพ","10.10.6.79","-","10G_ID41"],
+  ["สฟฟ.ชะอำ1(1)","10.10.6.80","-","10G_ID48"],
+  ["สฟฟ.ชะอำ1(2)","10.10.6.81","-","10G_ID49"],
+  ["กฟส.เขาย้อย","10.10.6.82","-","10G_ID49"],
+  ["สฟฟ.ประจวบคีรีขันธ์","10.10.6.83","-","10G_ID48, 10G_ID49"],
+  ["กฟอ.ทับสะแก(1)","10.10.6.84","-","10G_ID48, 10G_ID49"],
+  ["สฟฟ.ท่าแซะ(2)","10.10.6.93","-","10G_ID49"],
+  ["สฟฟ.ปราณบุรี","10.10.6.114","-","10G_ID49"]
+];
+
+const CIRCUITS = [
+  ["100G_ID1","กฟน.3(ลพบุรี)","Shelf 6 Slot 7","Data Center 1","Shelf 1 Slot 4","ไม่มี"],
+  ["100G_ID2","กฟน.3(ลพบุรี)","Shelf 4 Slot 6","Data Center 2","Shelf 1 Slot 4","ไม่มี"],
+  ["100G_ID3","ศจฟ.กฟฉ.3(นครราชสีมา)","Shelf 1 Slot 6","Data Center 1","Shelf 1 Slot 6","ไม่มี"],
+  ["100G_ID4","ศจฟ.กฟฉ.3(นครราชสีมา)","Shelf 1 Slot 7","Data Center 2","Shelf 1 Slot 6","ไม่มี"],
+  ["100G_ID5","ศจฟ.กฟต.1(เพชรบุรี)","Shelf 8 Slot 3","Data Center 1","Shelf 1 Slot 5","ไม่มี"],
+  ["100G_ID6","ศจฟ.กฟต.1(เพชรบุรี)","Shelf 8 Slot 2","Data Center 2","Shelf 1 Slot 5","ไม่มี"],
+  ["100G_ID7","ศจฟ.กฟก.1(อยุธยา)","Shelf 5 Slot 6","Data Center 1","Shelf 1 Slot 7","ไม่มี"],
+  ["100G_ID8","ศจฟ.กฟก.1(อยุธยา)","Shelf 2 Slot 2","Data Center 2","Shelf 1 Slot 7","ไม่มี"],
+  ["100G_ID9","ศจฟ.กฟก.3(นครปฐม)","Shelf 6 Slot 7","Data Center 1","Shelf 2 Slot 3","ไม่มี"],
+  ["100G_ID10","ศจฟ.กฟก.3(นครปฐม)","Shelf 5 Slot 7","Data Center 2","Shelf 2 Slot 3","ไม่มี"],
+  ["100G_ID11","ศจฟ.กฟก.2(ชลบุรี)","Shelf 6 Slot 7","Data Center 1","Shelf 2 Slot 4","ไม่มี"],
+  ["100G_ID12","ศจฟ.กฟก.2(ชลบุรี)","Shelf 4 Slot 5","Data Center 2","Shelf 3 Slot 5","ไม่มี"],
+  ["100G_ID13","Data Center 1","Shelf 3 Slot 4","DR Center 1","Shelf 2 Slot 7","มี"],
+  ["100G_ID14","Data Center 2","Shelf 2 Slot 4","DR Center 2","Shelf 1 Slot 6","มี"],
+  ["8x10GE_ID15","Data Center 1","Shelf 2 Slot 7 peer Shelf 2 Slot 6","DR Center 2","Shelf 2 Slot 5 peer Shelf 2 Slot 4","มี"],
+  ["2x8FC_ID16","Data Center 1","Shelf 4 Slot 2","DR Center 1","Shelf 3 Slot 4","มี"],
+  ["8x10GE_ID17","Data Center 2","Shelf 2 Slot 7 peer Shelf 2 Slot 6","DR Center 1","Shelf 2 Slot 5 peer Shelf 2 Slot 4","มี"],
+  ["2x8FC_ID18","Data Center 2","Shelf 4 Slot 2","DR Center 2","Shelf 3 Slot 4","มี"],
+  ["100G_ID19","Data Center 1","Shelf 3 Slot 6","DR Center 1","Shelf 1 Slot 6","มี (วงจร Spare)"],
+  ["100G_ID20","Data Center 2","Shelf 3 Slot 4","DR Center 2","Shelf 2 Slot 7","มี (วงจร Spare)"],
+  ["100G_ID21","ศจฟ.กฟก.1(อยุธยา)","Shelf 1 Slot 7","DR Center 1","Shelf 1 Slot 4","ไม่มี"],
+  ["100G_ID22","ศจฟ.กฟก.1(อยุธยา)","Shelf 5 Slot 7","DR Center 2","Shelf 1 Slot 4","ไม่มี"],
+  ["100G_ID23","ศจฟ.กฟก.1(อยุธยา)","Shelf 7 Slot 7","ศจฟ.กฟก.2(ชลบุรี)","Shelf 5 Slot 6","ไม่มี"],
+  ["100G_ID24","ศจฟ.กฟก.1(อยุธยา)","Shelf 1 Slot 6","ศจฟ.กฟก.3(นครปฐม)","Shelf 1 Slot 7","ไม่มี"],
+  ["100G_ID25","ศจฟ.กฟก.2(ชลบุรี)","Shelf 5 Slot 7","DR Center 1","Shelf 1 Slot 3","ไม่มี"],
+  ["100G_ID26","ศจฟ.กฟก.2(ชลบุรี)","Shelf 6 Slot 6","DR Center 2","Shelf 1 Slot 3","ไม่มี"],
+  ["100G_ID27","ศจฟ.กฟก.3(นครปฐม)","Shelf 1 Slot 6","DR Center 1","Shelf 1 Slot 5","ไม่มี"],
+  ["100G_ID28","ศจฟ.กฟก.3(นครปฐม)","Shelf 4 Slot 7","DR Center 2","Shelf 1 Slot 5","ไม่มี"],
+  ["10G_ID19","กฟน.3(ลพบุรี)","Chassis 6.Slot 6","กฟจ.สุพรรณบุรี","Chassis 3.Slot 6","มี"],
+  ["10G_ID20","กฟน.3(ลพบุรี)","Chassis 7.Slot 7","กฟก.1(อยุธยา)","Chassis 1.Slot 6","มี"],
+  ["10G_ID21","กฟน.3(ลพบุรี)","Chassis 4.Slot 2 Chassis 4.Slot 4","สนญ.กฟภ. อสก.3 ชั้น 9","Chassis 8.Slot 2 Chassis 8.Slot 4","มี"],
+  ["10G_ID22","กฟน.3(ลพบุรี)","Chassis 4.Slot 2 Chassis 4.Slot 4","สนญ.กฟภ. ศสฟ.(SMC)","Chassis 9.Slot 2 Chassis 9.Slot 4","มี"],
+  ["10G_ID23","กฟก.1(อยุธยา)","Chassis 1.Slot 7","กฟจ.สุพรรณบุรี","Chassis 3.Slot 7","มี"],
+  ["10G_ID24","กฟก.1(อยุธยา)","Chassis 2.Slot 6","ศจฟ.กฟฉ.3(นครราชสีมา)","Chassis 3.Slot 6","มี"],
+  ["10G_ID25","กฟก.1(อยุธยา)","Chassis 4.Slot 2 Chassis 4.Slot 4","สนญ.กฟภ. อสก.3 ชั้น 9","Chassis 9.Slot 2 Chassis 9.Slot 4","มี"],
+  ["10G_ID26","กฟก.1(อยุธยา)","Chassis 8.Slot 2, Chassis 8.Slot 4","สนญ.กฟภ. ศสฟ.(SMC)","Chassis 10.Slot 2 Chassis 10.Slot 4","มี"],
+  ["10G_ID34","ศจฟ.กฟฉ.3(นครราชสีมา)","Chassis 8.Slot 2 Chassis 8.Slot 4","สนญ.กฟภ. อสก.3 ชั้น 9","Chassis 7.Slot 2 Chassis 7.Slot 4","มี"],
+  ["10G_ID35","ศจฟ.กฟฉ.3(นครราชสีมา)","Chassis 9.Slot 2 Chassis 9.Slot 4","สนญ.กฟภ. ศสฟ.(SMC)","Chassis 8.Slot 2 Chassis 8.Slot 4","มี"],
+  ["10G_ID36","ศจฟ.กฟก.2(ชลบุรี)","Chassis 1.Slot 6","สนญ.กฟภ. ศสฟ.(SMC)","Chassis 1.Slot 7","มี"],
+  ["10G_ID37","ศจฟ.กฟก.2(ชลบุรี)","Chassis 2.Slot 6","สนญ.กฟภ. อสก.3 ชั้น 9","Chassis 1.Slot 7","มี"],
+  ["10G_ID38","ศจฟ.กฟก.2(ชลบุรี)","Chassis 2.Slot 6","ศจฟ.กฟฉ.3(นครราชสีมา)","Chassis 2.Slot 7","มี"],
+  ["10G_ID39","ศจฟ.กฟก.2(ชลบุรี)","Chassis 4.Slot 7","กฟก.1(อยุธยา)","Chassis 3.Slot 7","มี"],
+  ["10G_ID40","ศจฟ.กฟก.3(นครปฐม)","Chassis 6.Slot 2 Chassis 6.Slot 4","สนญ.กฟภ. อสก.3 ชั้น 9","Chassis 6.Slot 2 Chassis 6.Slot 4","มี"],
+  ["10G_ID41","ศจฟ.กฟก.3(นครปฐม)","Chassis 7.Slot 2 Chassis 7.Slot 4","สนญ.กฟภ. ศสฟ.(SMC)","Chassis 7.Slot 2 Chassis 7.Slot 4","มี"],
+  ["10G_ID42","ศจฟ.กฟก.3(นครปฐม)","Chassis 1.Slot 7","กฟจ.สุพรรณบุรี","Chassis 2.Slot 7","มี"],
+  ["10G_ID43","ศจฟ.กฟก.3(นครปฐม)","Chassis 2.Slot 6","กฟต.1(เพชรบุรี)","-","มี"],
+  ["10G_ID44","กฟต.1(เพชรบุรี)","Chassis 3.Slot 6","กฟจ.สุพรรณบุรี","Chassis 1.Slot 7","มี"],
+  ["10G_ID45","กฟต.1(เพชรบุรี)","Chassis 7.Slot 2 Chassis 7.Slot 4","สนญ.กฟภ. ศสฟ.(SMC)","Chassis 6.Slot 2 Chassis 6.Slot 4","มี"],
+  ["10G_ID46","กฟต.1(เพชรบุรี)","Chassis 6.Slot 2 Chassis 6.Slot 4","สนญ.กฟภ. อสก.3 ชั้น 9","Chassis 5.Slot 2 Chassis 5.Slot 4","มี"],
+  ["10G_ID48","กฟต.1(เพชรบุรี)","Chassis 4.Slot 7","กฟจ.ชุมพร","Chassis 1.Slot 5","มี"],
+  ["10G_ID49","กฟจ.ประจวบคีรีขันธ์","Chassis 2.Slot 6","สนญ.กฟภ. ศสฟ.(SMC)","Chassis 1.Slot 6","มี"],
+  ["PE1","กฟฟ.รังสิต","Chassis 1 slot 6","สนญ.กฟภ.(อาคาร 3 ชั้น 9)","Chassis 3 slot 7","มี"],
+  ["PE2","กฟฟ.รังสิต","Chassis 1 slot 4","สฟฟ.องค์รักษ์(1)","Chassis 2 slot 2","มี"],
+  ["PE3","กฟฟ.รังสิต","Chassis 1 slot 5","ศจฟ.กฟก.1(อยุธยา)","Chassis 6 slot 7","มี"],
+  ["PE4","กฟฟ.รังสิต","Chassis 2 slot 2","สฟฟ.กระทุ่มแบน1","Chassis 1 slot 6","มี"],
+  ["PE5","ศจฟ.กฟก.1(อยุธยา)","Chassis 5 slot 7","สฟฟ.เสนา","Chassis 1 slot 4","มี"],
+  ["PE6","ศจฟ.กฟก.1(อยุธยา)","Chassis 5 slot 6","กฟจ.สระบุรี","Chassis 1 slot 5","มี"],
+  ["PE7","กฟจ.สระบุรี","Chassis 2 slot 2","สฟฟ.องค์รักษ์","Chassis 2 slot 3","มี"],
+  ["PE8","กฟจ.สระบุรี","Chassis 2 slot 3","สฟฟ.นนทรี","Chassis 1 slot 6","มี"],
+  ["PE9","สฟฟ.องค์รักษ์","Chassis 1 slot 4","สฟฟ.นนทรี","Chassis 2 slot 6","มี"],
+  ["PE10","สฟฟ.วังน้ำเย็น","Chassis 1 slot 5","สฟฟ.นนทรี","Chassis 3 slot 7","มี"],
+  ["PE11","สฟฟ.ฉะเชิงเทรา","Chassis 2 slot 3","สฟฟ.นนทรี","Chassis 2 slot 7","มี"],
+  ["PE12","สฟฟ.ฉะเชิงเทรา1","Chassis 1 slot 5","สฟฟ.องครักษ์","Chassis 1 slot 5","มี"],
+  ["PE13","สฟฟ.ฉะเชิงเทรา1","Chassis 1 slot 6","ศจฟ.กฟก.2(ชลบุรี)","Chassis 5 slot 7","มี"],
+  ["PE14","สฟฟ.บ้านบึง1","Chassis 1 slot 4","ศจฟ.กฟก.2(ชลบุรี)","Chassis 4 slot 6","มี"],
+  ["PE15","กฟอ.เมืองพัทยา","Chassis 1 slot 6","ศจฟ.กฟก.2(ชลบุรี)","Chassis 5 slot 6","มี แต่ระบุเส้นทางเดียวกัน"],
+  ["PE16","กฟอ.เมืองพัทยา","Chassis 2 slot 7","สฟฟ.ระยอง3","Chassis 1 slot 4","มี"],
+  ["PE17","สฟฟ.บ้านบึง1","Chassis 2 slot 2","สฟฟ.ระยอง3","Chassis 2 slot 2","มี"],
+  ["PE18","สฟฟ.แกลง1","Chassis 1 slot 5","สฟฟ.ระยอง3","Chassis 1 slot 5","มี"],
+  ["PE19","สฟฟ.แกลง1","Chassis 1 slot 6","สฟฟ.บ้านบึง1","Chassis 1 slot 5","มี"],
+  ["PE20","สฟฟ.แกลง1","Chassis 2 slot 2","สฟฟ.จันทบุรี","Chassis 1 slot 4","มี"],
+  ["PE21","สฟฟ.วังน้ำเย็น","Chassis 1 slot 4","สฟฟ.จันทบุรี","Chassis 1 slot 5","มี"],
+  ["PE22","กฟจ.สุพรรณบุรี","Chassis 7 slot 4","สฟฟ.เสนา","Chassis 2 slot 2","มี"],
+  ["PE23","กฟจ.สุพรรณบุรี","Chassis 7 slot 3","สฟฟ.บางเลน","Chassis 1 slot 6","มี"],
+  ["PE24","กฟจ.สุพรรณบุรี","Chassis 7 slot 2","สฟฟ.บ้านโป่ง 2","Chassis 1 slot 5","มี"],
+  ["PE25","สฟฟ.บางเลน","Chassis 1 slot 3","สฟฟ.บ้านโป่ง 2","Chassis 2 slot 3","มี"],
+  ["PE26","สฟฟ.บางเลน","Chassis 1 slot 5","สฟฟ.เสนา","Chassis 1 slot 5","มี"],
+  ["PE27","ศจฟ.กฟก.3(นครปฐม)","Chassis 3 slot 7","สฟฟ.บางเลน","Chassis 1 slot 4","มี"],
+  ["PE28","ศจฟ.กฟก.3(นครปฐม)","Chassis 3 slot 6","สฟฟ.บ้านโป่ง 2","Chassis 2 slot 2","มี"],
+  ["PE29","ศจฟ.กฟก.3(นครปฐม)","Chassis 8 slot 7","สฟฟ.กระทุ่มแบน1","Chassis 1 slot 4","มี แต่ระบุเส้นทางเดียวกัน"]
+];
+
+const qEl = document.getElementById('q');
+const modeEl = document.getElementById('mode');
+const noProtEl = document.getElementById('onlyNoProt');
+const tbl = document.getElementById('tbl');
+const countEl = document.getElementById('count');
+
+function render() {
+  const q = qEl.value.trim().toLowerCase();
+  const mode = modeEl.value;
+  const noProt = noProtEl.checked;
+  if (mode === 'nodes') {
+    const rows = NODES.filter(r => (!q || r.join(' ').toLowerCase().includes(q)) && (!noProt || r[2] !== '-'));
+    countEl.textContent = `แสดง ${rows.length} / ${NODES.length} Node`;
+    tbl.innerHTML = '<thead><tr><th>Node</th><th>IP</th><th>วงจรที่น่าจะล่ม</th><th>ยังมีอีกเส้น</th></tr></thead><tbody>' +
+      rows.map(r => `<tr><td><strong>${r[0]}</strong></td><td><code>${r[1]}</code></td><td class="${r[2]!=='-'?'no-prot':''}">${r[2]}</td><td>${r[3]}</td></tr>`).join('') + '</tbody>';
+  } else {
+    const rows = CIRCUITS.filter(r => (!q || r.join(' ').toLowerCase().includes(q)) && (!noProt || r[5] === 'ไม่มี'));
+    countEl.textContent = `แสดง ${rows.length} / ${CIRCUITS.length} วงจร`;
+    tbl.innerHTML = '<thead><tr><th>วงจร</th><th>ต้นทาง</th><th>ตำแหน่งต้นทาง</th><th>ปลายทาง</th><th>ตำแหน่งปลายทาง</th><th>เส้นสำรอง</th></tr></thead><tbody>' +
+      rows.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td class="${r[5]==='ไม่มี'?'no-prot':''}">${r[5]}</td></tr>`).join('') + '</tbody>';
+  }
+}
+[qEl, modeEl, noProtEl].forEach(el => el.addEventListener('input', render));
+render();
+</script>
+</body>
+</html>
