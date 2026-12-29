@@ -3,137 +3,179 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>คู่มือเช็กงาน DWDM</title>
+  <title>คู่มือเช็กงาน DWDM & CTC (T1)</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --border: #334155;
-      --hl-bg: rgba(250, 204, 21, 0.22);
-      --hl-border: #facc15;
-      --hl-text: #fef08a;
+      --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --muted: #94a3b8;
+      --accent: #38bdf8; --border: #334155; --danger: #f87171; --ok: #4ade80;
+      --hl-bg: rgba(250, 204, 21, 0.22); --hl-border: #facc15; --hl-text: #fef08a;
     }
     * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 32px auto; padding: 0 16px; background: var(--bg); color: var(--text); line-height: 1.65; }
-    h1 { margin: 0 0 8px; font-size: 1.6rem; }
-    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
-    h2 { margin: 0 0 12px; font-size: 1.15rem; color: var(--accent); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); word-break: break-word; }
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 1020px; margin: 24px auto; padding: 0 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; position: sticky; top: 0; background: rgba(15,23,42,0.92); backdrop-filter: blur(8px); padding: 10px 0; z-index: 10; border-bottom: 1px solid var(--border); }
+    nav a { text-decoration: none; color: var(--text); background: var(--card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; font-size: 0.9rem; }
+    nav a.primary { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+    h1 { margin: 0 0 6px; font-size: 1.65rem; }
+    .sub { color: var(--muted); margin-bottom: 18px; font-size: 0.95rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    .card.danger { border-color: rgba(248,113,113,0.6); background: linear-gradient(180deg, rgba(127,29,29,0.22), var(--card)); }
+    h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--accent); }
+    .card.danger h2 { color: #fca5a5; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { color: var(--muted); font-weight: 600; }
-    code { background: #0f172a; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border); }
-    mark.hl {
-      background: var(--hl-bg);
-      color: var(--hl-text);
-      border-bottom: 2px solid var(--hl-border);
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-weight: 600;
-    }
+    code { background: #0f172a; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border); font-size: 0.88em; }
+    mark.hl { background: var(--hl-bg); color: var(--hl-text); border-bottom: 2px solid var(--hl-border); padding: 1px 6px; border-radius: 5px; font-weight: 600; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
     .kv { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
     .kv span { display: block; font-size: 0.8rem; color: var(--muted); }
-    .zones { display: flex; flex-wrap: wrap; gap: 8px; }
-    .zone { background: #0f172a; border: 1px solid var(--accent); color: var(--accent); padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; }
-    .steps { margin: 0; padding-left: 20px; }
-    .steps li { margin-bottom: 8px; }
-    .meta-box { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
-    .dirs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
-    .dir { padding: 4px 10px; border-radius: 6px; background: #0f172a; border: 1px solid var(--border); font-size: 0.85rem; }
-    .dir.alert { border-color: #f87171; color: #fca5a5; font-weight: 700; }
+    .zones, .dirs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .zone { background: #0f172a; border: 1px solid var(--accent); color: var(--accent); padding: 5px 12px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; }
+    .dir { padding: 4px 10px; border-radius: 6px; background: #0f172a; border: 1px solid var(--border); font-size: 0.84rem; }
+    .dir.alert { border-color: var(--danger); color: #fca5a5; font-weight: 700; }
+    ul.chk { list-style: none; padding: 0; margin: 0; }
+    ul.chk li { margin-bottom: 6px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .cr { background: #7f1d1d; color: #fecaca; }
+    .mj { background: #7c2d12; color: #fed7aa; }
+    .mn { background: #713f12; color: #fef08a; }
+    .na { background: #701a75; color: #f5d0fe; }
+    .nr { background: #1e3a8a; color: #bfdbfe; }
+    .cl { background: #334155; color: #f8fafc; }
+    .warn { color: #fde68a; font-size: 0.9rem; }
     a { color: var(--accent); }
+    .table-wrap { overflow-x: auto; }
   </style>
 </head>
 <body>
-  <h1>คู่มือเช็กงาน (DWDM)</h1>
-  <div class="sub">สรุปข้อมูลเข้าระบบ การตั้งค่า IPv4 ผู้ติดต่อ เขตที่ต้องดูแล และวิธีเช็กเบื้องต้น</div>
+  <nav>
+    <a href="#auth">เข้าระบบ & IPv4</a>
+    <a href="#dont">ข้อห้าม T1</a>
+    <a href="#precheck">เช็กก่อนเริ่มกะ</a>
+    <a href="#example">วิธีเช็กเบื้องต้น</a>
+    <a href="#alarms">Alarm & สี</a>
+    <a href="#handover">ส่งกะ & CM</a>
+    <a href="./circuits.html" class="primary">ค้นหา Node & วงจร (99/80)</a>
+  </nav>
 
-  <div class="card">
-    <h2>1. ข้อมูลเข้าระบบ (Password)</h2>
-    <table>
-      <thead>
-        <tr><th>ระบบ</th><th>ลิงก์ / หมายเหตุ</th><th>User</th><th>Password</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>CTC</strong></td>
-          <td>-</td>
-          <td><code>CISCO15</code></td>
-          <td><code>otbu+1</code></td>
-        </tr>
-        <tr>
-          <td><strong>NetkaView</strong></td>
-          <td><a href="https://10.229.193.28/nksnms/login.aspx" target="_blank" rel="noopener">10.229.193.28/nksnms/login.aspx</a></td>
-          <td><code>admin</code></td>
-          <td><code>netkaview@123</code></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  <h1>คู่มือเช็กงาน DWDM & CTC (สำหรับ T1)</h1>
+  <div class="sub">อ้างอิง Cisco ONS 15454 (ร่าง 28 Dec 2026) — <b>ความปลอดภัย:</b> หน้านี้เป็น Public ให้แชร์เฉพาะคนในทีมและงดแปะความลับอื่นเพิ่มเติม</div>
 
-  <div class="card">
-    <h2>2. ตั้งค่า IPv4 (Notebook ส่วนตัว)</h2>
-    <p class="sub" style="margin-bottom:12px;">Settings &gt; Network &amp; Internet &gt; IP assignment</p>
-    <div class="grid">
+  <div id="auth" class="card">
+    <h2>1. ข้อมูลเข้าระบบ / IPv4 / ผู้ติดต่อ / เขต</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ระบบ</th><th>ลิงก์ / หมายเหตุ</th><th>User</th><th>Password</th></tr></thead>
+        <tbody>
+          <tr><td><strong>CTC</strong></td><td>แนะนำ User ระดับ Retrieve (ไม่ตัดจอ; Superuser ตัด 15 นาที)</td><td><code>CISCO15</code></td><td><code>otbu+1</code></td></tr>
+          <tr><td><strong>NetkaView</strong></td><td><a href="https://10.229.193.28/nksnms/login.aspx" target="_blank" rel="noopener">10.229.193.28/nksnms/login.aspx</a></td><td><code>admin</code></td><td><code>netkaview@123</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub" style="margin:12px 0 8px;">IPv4 (Notebook ส่วนตัว): Settings &gt; Network &amp; Internet &gt; IP assignment</p>
+    <div class="grid" style="margin-bottom:12px;">
       <div class="kv"><span>Gateway</span><code>10.229.200.1</code></div>
       <div class="kv"><span>Subnet Mask</span><code>255.255.255.0</code> (/24)</div>
       <div class="kv"><span>Preferred DNS</span><code>10.229.194.5</code></div>
       <div class="kv"><span>Alternate DNS</span><code>10.229.194.6</code></div>
     </div>
-  </div>
-
-  <div class="card">
-    <h2>3. รายชื่อติดต่อฝั่งฟอร์ท (Forth)</h2>
-    <table>
-      <thead><tr><th>ชื่อ</th><th>เบอร์โทร</th><th>หมายเหตุ</th></tr></thead>
-      <tbody>
-        <tr><td>คม</td><td><a href="tel:0824718520">082-471-8520</a></td><td>ติดต่อเบื้องต้น</td></tr>
-        <tr><td>อู๋</td><td><a href="tel:0955394105">095-539-4105</a></td><td>ติดต่อเบื้องต้น</td></tr>
-        <tr><td>พี่ย้ง</td><td><a href="tel:0917729750">091-772-9750</a></td><td>สำรอง (ถ้าติดต่อใครไม่ได้)</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="card">
-    <h2>4. เขตที่ต้องเช็กในงานนี้</h2>
+    <div class="table-wrap" style="margin-bottom:12px;">
+      <table>
+        <thead><tr><th>ติดต่อฝั่ง FORTH</th><th>เบอร์โทร</th><th>หมายเหตุ</th></tr></thead>
+        <tbody>
+          <tr><td>คม</td><td><a href="tel:0824718520">082-471-8520</a></td><td>เบื้องต้น</td></tr>
+          <tr><td>อู๋</td><td><a href="tel:0955394105">095-539-4105</a></td><td>เบื้องต้น</td></tr>
+          <tr><td>พี่ย้ง</td><td><a href="tel:0917729750">091-772-9750</a></td><td>สำรอง (ถ้าติดต่อใครไม่ได้)</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="zones">
-      <span class="zone">DC</span>
-      <span class="zone">DRC</span>
-      <span class="zone">N3</span>
-      <span class="zone">NE3</span>
-      <span class="zone">C1</span>
-      <span class="zone">C2</span>
-      <span class="zone">C3</span>
-      <span class="zone">S1</span>
+      <span class="zone">DC</span><span class="zone">DRC</span><span class="zone">N3</span><span class="zone">NE3</span>
+      <span class="zone">C1</span><span class="zone">C2</span><span class="zone">C3</span><span class="zone">S1</span>
     </div>
   </div>
 
-  <div class="card">
-    <h2>5. วิธีเช็กเบื้องต้น (Example Node)</h2>
-    <div class="meta-box">
-      <strong>Example Node ที่มีปัญหา:</strong> <code>Node C1-SB1-M6-R</code>
-    </div>
-    <ol class="steps">
+  <div id="dont" class="card danger">
+    <h2>2. สิ่งที่ T1 ห้ามทำเด็ดขาด (ดูให้ถูก จดให้ครบ แจ้งให้เร็ว)</h2>
+    <ul>
+      <li>ห้าม Reset การ์ด หรือสลับการ์ดควบคุม TNC (ต้องให้ T2 สั่งเท่านั้น)</li>
+      <li>ห้ามปิด Laser หรือเปลี่ยนสถานะ Port</li>
+      <li>ห้าม <strong>Suppress Alarm</strong> (ซ่อนในทุกหน้าจอ CTC ที่เปิดอยู่)</li>
+      <li>ห้ามแก้ค่าใน Provisioning / Maintenance หรือกด Force APC Correction</li>
+      <li>ห้ามลบ/สร้าง Circuit หรือกด Delete Cleared Alarms ก่อนแคปหน้าจอ</li>
+      <li>ห้ามสั่งหน้างานถอดหรือส่องดู Fiber (Laser มองไม่เห็น อันตรายต่อตา)</li>
+    </ul>
+  </div>
+
+  <div id="precheck" class="card">
+    <h2>3. เช็กก่อนเริ่มเฝ้าทุกกะ & หน้าจอหลัก</h2>
+    <ul class="chk">
+      <li><input type="checkbox"> <strong>Filter ต้องปิดอยู่</strong> (CTC จำค่าไว้แม้ Logout)</li>
+      <li><input type="checkbox"> <strong>เทียบเวลา</strong> ของ Node กับนาฬิกาจริง</li>
+      <li><input type="checkbox"> <strong>ครบทุก Node</strong> (Node หาย ≠ ปกติ; เทียบไฟสถานี/วงจร)</li>
+      <li><input type="checkbox"> <strong>เช็ก Conditions</strong> ว่ามี <code>AS-CMD</code> หรือ <code>AS-MT</code> หรือไม่</li>
+      <li><input type="checkbox"> เปิด <strong>Network View &gt; Alarms</strong> ค้างไว้; ใช้ Conditions (กด Retrieve เอง) และ History (ติ๊ก Alarms / Events) เมื่อต้องค้นเพิ่ม</li>
+    </ul>
+  </div>
+
+  <div id="example" class="card">
+    <h2>4. วิธีเช็กเบื้องต้น (Example Node)</h2>
+    <div class="kv" style="margin-bottom:10px;"><span>Example Node ที่มีปัญหา</span><code>Node C1-SB1-M6-R</code></div>
+    <ol>
       <li>ดูตัวที่มีปัญหาอยู่ตรง <strong>Shelf 1</strong> ที่เป็นสีแดง ให้กดเข้าดูได้เลย</li>
       <li>การ์ดที่มีปัญหาคือตรง <strong>Slot 2 (20SMR FS)</strong> ให้ดูตรง <mark class="hl">Provisioning &gt; Optical Line &gt; Parameters</mark></li>
       <li>เข้ามาแล้วพบ Line Port 6 ค่า <mark class="hl">Power -50 (ไม่ได้รับ Power)</mark></li>
       <li>กลับไปที่หน้าแรกหรือหน้า Node แล้วไปเช็ก Link Service ที่ <strong>Maintenance &gt; DWDM &gt; WDM SPAN CHECK</strong></li>
       <li>ดูทิศทางที่มีปัญหา (A / B / C / D / E) — พบว่า <strong>A</strong> มีปัญหา <strong>Fiber High Loss</strong>
-        <div class="dirs">
-          <span class="dir alert">A (High Loss)</span>
-          <span class="dir">B</span>
-          <span class="dir">C</span>
-          <span class="dir">D</span>
-          <span class="dir">E</span>
+        <div class="dirs" style="margin:6px 0;">
+          <span class="dir alert">A (High Loss)</span><span class="dir">B</span><span class="dir">C</span><span class="dir">D</span><span class="dir">E</span>
         </div>
       </li>
-      <li>ดูจากค่า <strong>Min / Max</strong> และ <strong>Meas</strong> (Span Loss ปัจจุบัน) โดย Resolution คือห้ามเกินบวกลบค่า Min/Max เช่น <mark class="hl">Min 20.5 Max 24.5 Meas 28 Resolution 2.5</mark></li>
+      <li>ดูจากค่า <strong>Min / Max</strong> และ <strong>Meas</strong> (Resolution ห้ามเกิน ±Min/Max) เช่น <mark class="hl">Min 20.5 Max 24.5 Meas 28 Resolution 2.5</mark></li>
       <li>สรุปผล: <mark class="hl">ค่า Meas เกิน ทำให้เกิดอาการ Loss of Signal</mark></li>
     </ol>
+  </div>
+
+  <div id="alarms" class="card">
+    <h2>5. สี / ระดับ / สถานะ Alarm & เคสพบบ่อย</h2>
+    <div class="table-wrap" style="margin-bottom:12px;">
+      <table>
+        <thead><tr><th>Sev / ST</th><th>ความหมาย</th><th>หมายเหตุ</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge cr">CR</span> แดง</td><td>Critical</td><td>รุนแรงที่สุด (คู่ SA = กระทบบริการ)</td></tr>
+          <tr><td><span class="badge mj">MJ</span> ส้ม</td><td>Major</td><td>รุนแรง</td></tr>
+          <tr><td><span class="badge mn">MN</span> เหลือง</td><td>Minor</td><td>ติดตาม (<code>PWR-FAIL-A</code> ไฟสำรองอาจเหลือชุดเดียว ให้แจ้ง T2)</td></tr>
+          <tr><td><span class="badge na">NA</span> ม่วงแดง</td><td>Not Alarmed</td><td>เป็นสภาวะ ไม่ใช่ Alarm</td></tr>
+          <tr><td><span class="badge nr">NR</span> น้ำเงิน</td><td>Not Reported</td><td>ถูกซ่อนเพราะมีเหตุหลัก</td></tr>
+          <tr><td><span class="badge cl">C</span> ขาว</td><td>Cleared / R=Raised / T=Transient</td><td>SA ติ๊ก = กระทบบริการ; ไม่ติ๊ก = NSA</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="warn">เคส CM ที่พบบ่อย: EQPT (70), Rectifier/ไฟ (47), LOS-P (28), FAN (28), OPWR-LFAIL (15), Node หาย (14 — ถามเรื่องไฟสถานีก่อน), IMPROPRMVL (12) · กะกลางคืน 18:00–06:00 ประมาณ 17%</p>
+  </div>
+
+  <div id="handover" class="card">
+    <h2>6. เช็กลิสต์ส่งกะ / ช่องรายงาน CM / ข้อมูลที่ยังรอเติม</h2>
+    <div class="grid">
+      <div>
+        <strong>ส่งกะ (เปิด CTC ดูพร้อมกันก่อนออกกะ)</strong>
+        <ul class="chk" style="margin-top:6px;">
+          <li><input type="checkbox"> ชื่อคนส่ง/รับกะ วันเวลา</li>
+          <li><input type="checkbox"> Alarm สถานะ <code>R</code> ทั้งหมด + ภาพ</li>
+          <li><input type="checkbox"> เคสค้าง / ผู้รับผิดชอบ / นัดตาม</li>
+          <li><input type="checkbox"> งานดับไฟ/หน้างานล่วงหน้า</li>
+          <li><input type="checkbox"> Node หลุด / Suppress / Filter ปิด</li>
+        </ul>
+      </div>
+      <div>
+        <strong>ช่องรายงาน CM รายเดือน</strong>
+        <p style="margin:6px 0 0; font-size:0.9rem;">JOB No., สถานที่/เขต, ประเภทอุปกรณ์, วันเวลาเปิด-ปิด, SLA & ผล, อุปกรณ์เสีย + S/N, สาเหตุ/วิธีแก้ + S/N อะไหล่, วันส่งรายงาน</p>
+      </div>
+    </div>
+    <div class="kv" style="margin-top:12px;">
+      <span>ข้อมูลที่ยังรอเติม (TOR / FORTH / หน้างาน)</span>
+      ลำดับเบอร์ กฟภ./T2/FORTH · เกณฑ์เหตุสำคัญ & SLA แยกสถานี · วิธีดู Alarm ของ Rectifier · เส้นทางวงจร กฟน.1-2, กฟฉ.1-2, กฟต.2-3 · Alarm ค้างก่อนเริ่มงาน
+    </div>
   </div>
 </body>
 </html>
