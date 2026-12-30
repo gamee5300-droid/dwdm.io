@@ -45,6 +45,29 @@
     .warn { color: #fde68a; font-size: 0.9rem; }
     a { color: var(--accent); }
     .table-wrap { overflow-x: auto; }
+
+    .shift-alert {
+  background: rgba(245, 158, 11, 0.14);
+  border: 2px solid #f59e0b;
+  border-left: 6px solid #fbbf24;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 16px 0;
+  color: #fef3c7;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.18);
+}
+.shift-alert .icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.shift-alert strong {
+  color: #fde047;
+}
   </style>
 </head>
 <body>
@@ -62,6 +85,12 @@
 
   <h1>คู่มือเช็กงาน DWDM & CTC (สำหรับ T1)</h1>
   <div class="sub">อ้างอิง Cisco ONS 15454 (ร่าง 28 Dec 2026) — <b>ความปลอดภัย:</b> หน้านี้เป็น Public ให้แชร์เฉพาะคนในทีมและงดแปะความลับอื่นเพิ่มเติม</div>
+  <div class="shift-alert" role="alert">
+  <span class="icon">📸</span>
+  <div>
+    <strong>แจ้งเตือนคนอยู่กะ:</strong> ตอนออกกะ อย่าลืม <strong>cap หน้านี้ส่งก่อนกลับบ้านนะครับ</strong>
+  </div>
+</div>
 
   <div id="auth" class="card">
     <h2>1. ข้อมูลเข้าระบบ / IPv4 / ผู้ติดต่อ / เขต</h2>
