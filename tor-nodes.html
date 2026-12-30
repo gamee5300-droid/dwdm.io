@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ค้นหา Node TOR ปี 2570 (Group A &amp; B)</title>
+  <title>ค้นหา Node TOR ปี 2570 (แยก Group A &amp; Group B)</title>
   <style>
     :root {
       --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8;
@@ -11,14 +11,18 @@
       --sla2:#7c2d12; --sla2t:#fed7aa; --sla3:#1e3a8a; --sla3t:#bfdbfe;
     }
     * { box-sizing: border-box; }
-    body { font-family:system-ui,-apple-system,sans-serif; max-width:1420px; margin:24px auto; padding:0 16px; background:var(--bg); color:var(--text); line-height:1.5; }
+    body { font-family:system-ui,-apple-system,sans-serif; max-width:1380px; margin:24px auto; padding:0 16px; background:var(--bg); color:var(--text); line-height:1.5; }
     nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; position:sticky; top:0; background:rgba(15,23,42,0.94); backdrop-filter:blur(8px); padding:10px 0; z-index:10; border-bottom:1px solid var(--border); }
     nav a { text-decoration:none; color:var(--text); background:var(--card); border:1px solid var(--border); padding:6px 12px; border-radius:8px; font-size:0.9rem; }
     nav a.active { background:#0284c7; border-color:#38bdf8; color:#fff; font-weight:600; }
     h1 { margin:0 0 6px; font-size:1.5rem; }
     .sub { color:var(--muted); margin-bottom:14px; font-size:0.92rem; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .tab-btn { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 16px; font-size:0.95rem; font-weight:600; cursor:pointer; }
+    .tab-btn.active[data-group="A"] { background:#0f766e; border-color:#2dd4bf; color:#fff; }
+    .tab-btn.active[data-group="B"] { background:#3730a3; border-color:#818cf8; color:#fff; }
     .warn { background:rgba(250,204,21,0.12); border:1px solid rgba(250,204,21,0.45); color:#fef08a; border-radius:10px; padding:10px 12px; margin-bottom:14px; font-size:0.88rem; }
-    .controls { display:grid; grid-template-columns:2fr repeat(4, minmax(140px, 1fr)); gap:10px; margin-bottom:12px; }
+    .controls { display:grid; grid-template-columns:2fr repeat(3, minmax(150px, 1fr)); gap:10px; margin-bottom:12px; }
     input, select { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 12px; font-size:0.92rem; width:100%; }
     .quick-areas { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
     .chip { background:var(--card); border:1px solid var(--border); color:var(--text); padding:5px 10px; border-radius:999px; font-size:0.82rem; cursor:pointer; }
@@ -26,19 +30,17 @@
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
     .meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; color:var(--muted); font-size:0.88rem; margin-bottom:10px; }
     .table-wrap { overflow-x:auto; max-height:68vh; }
-    table { width:100%; border-collapse:collapse; font-size:0.85rem; }
+    table { width:100%; border-collapse:collapse; font-size:0.86rem; }
     th, td { padding:7px 8px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; white-space:nowrap; }
-    td.name { white-space:normal; min-width:210px; }
+    td.name { white-space:normal; min-width:220px; }
     th { position:sticky; top:0; background:#0b1220; color:var(--accent); }
     .tag { display:inline-block; padding:2px 8px; border-radius:6px; font-size:0.78rem; font-weight:700; }
-    .grp-a { background:#134e4a; color:#99f6e4; }
-    .grp-b { background:#312e81; color:#c7d2fe; }
     .sla-1 { background:var(--sla1); color:var(--sla1t); }
     .sla-2 { background:var(--sla2); color:var(--sla2t); }
     .sla-3 { background:var(--sla3); color:var(--sla3t); }
     .eq-on { color:#4ade80; font-weight:700; }
     .muted-dash { color:var(--muted); }
-    @media (max-width:960px) { .controls { grid-template-columns:1fr 1fr; } }
+    @media (max-width:900px) { .controls { grid-template-columns:1fr 1fr; } }
     @media (max-width:600px) { .controls { grid-template-columns:1fr; } }
   </style>
 </head>
@@ -50,20 +52,18 @@
     <a href="./tor-nodes.html" class="active">Node TOR ปี 2570 (A/B)</a>
   </nav>
 
-  <h1>ค้นหารายชื่อ Node ตาม TOR ปี 2570 (Group A &amp; B)</h1>
-  <div class="sub">ตรวจซ้ำจากรูปตาราง Group A (61 รายการ) และ Group B (22 รายการ) · SLA-1 = 4 ชม. · SLA-2 = 6 ชม. · SLA-3 (ILA) = 8 ชม.</div>
+  <h1>ค้นหารายชื่อ Node ตาม TOR ปี 2570 (แยก Group A &amp; Group B)</h1>
+  <div class="sub">SLA-1 = 4 ชม. · SLA-2 = 6 ชม. · SLA-3 (ILA) = 8 ชม. · แยกตารางและคอลัมน์อุปกรณ์ตามกลุ่มชัดเจน</div>
 
-  <div class="warn">
-    <strong>หมายเหตุ:</strong> Group A มีคอลัมน์ NMS Server UCSC-C220-M5SX, NMS Switch C9300 และ Rectifier Power One ส่วน Group B มีคอลัมน์ IP Core Router ASR 9910 และ Router ASR 920 (แถวที่ไม่มีใน Group นั้นแสดงเป็น <code>—</code>) · Group B ลำดับ 21–22 ระบุชื่อซ้ำกับลำดับ 21 ในรูปต้นฉบับ
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-group="A" role="tab" aria-selected="true">Node Group A (61 รายการ)</button>
+    <button class="tab-btn" data-group="B" role="tab" aria-selected="false">Node Group B (22 รายการ)</button>
   </div>
 
+  <div class="warn" id="groupNote"></div>
+
   <div class="controls">
-    <input id="q" type="search" placeholder="ค้นหาชื่อสถานี, พื้นที่, SLA, อุปกรณ์...">
-    <select id="groupFilter">
-      <option value="ALL">ทุก Group (83)</option>
-      <option value="A">Group A (1–61)</option>
-      <option value="B">Group B (1–22)</option>
-    </select>
+    <input id="q" type="search" placeholder="ค้นหาชื่อสถานี, พื้นที่, ประเภท, SLA, อุปกรณ์...">
     <select id="areaFilter">
       <option value="ALL">ทุกพื้นที่</option>
       <option value="สนญ.">สนญ.</option>
@@ -80,17 +80,7 @@
       <option value="SLA-2">SLA-2 (6 ชม.)</option>
       <option value="SLA-3">SLA-3 (8 ชม.)</option>
     </select>
-    <select id="eqFilter">
-      <option value="ALL">ทุกอุปกรณ์</option>
-      <option value="ons">มี DWDM ONS 15454</option>
-      <option value="ncs">มี DWDM NCS 2006</option>
-      <option value="ucsc">มี NMS Server UCSC-C220-M5SX</option>
-      <option value="c9300">มี NMS Switch C9300</option>
-      <option value="asr9910">มี IP Core Router ASR 9910</option>
-      <option value="asr920">มี Router ASR 920</option>
-      <option value="p1">มี Rectifier Power One</option>
-      <option value="modu">มี Rectifier Moduflex</option>
-    </select>
+    <select id="eqFilter"></select>
   </div>
 
   <div class="quick-areas" id="chips">
@@ -111,205 +101,256 @@
     </div>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th>Group</th>
-            <th>ที่</th>
-            <th>พื้นที่ดำเนินการ</th>
-            <th>พื้นที่</th>
-            <th>ประเภท DWDM</th>
-            <th>DWDM ONS 15454</th>
-            <th>DWDM NCS 2006</th>
-            <th>UCSC-C220-M5SX</th>
-            <th>C9300</th>
-            <th>ASR 9910</th>
-            <th>ASR 920</th>
-            <th>Rectifier Power One</th>
-            <th>Rectifier Moduflex</th>
-            <th>SLA</th>
-          </tr>
-        </thead>
+        <thead id="thead"></thead>
         <tbody id="tbody"></tbody>
       </table>
     </div>
   </div>
 
 <script>
-// [group, no, name, area, type, ons, ncs, ucsc, c9300, asr9910, asr920, powerOne, moduflex, sla]
-const ROWS = [
-  ["A",1,"ศจฟ.กฟน.3 (ลพบุรี) (1)","น.3","ROADM","-","1","-","-","-","-","1","-","SLA-1"],
-  ["A",2,"ศจฟ.กฟฉ.3 (นครราชสีมา) (1)","ฉ.3","ROADM","-","1","-","-","-","-","1","1","SLA-1"],
-  ["A",3,"สฟฟ.ปากช่อง 1 (1)","ฉ.3","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",4,"กฟส.สีคิ้ว (1)","ฉ.3","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",5,"กฟส.วังน้ำเขียว","ฉ.3","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",6,"กฟส.ปักธงชัย","ฉ.3","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",7,"ศจฟ.กฟก.1 (อยุธยา) (1)","ก.1","ROADM","-","1","-","-","-","-","1","-","SLA-1"],
-  ["A",8,"สฟฟ.นนทรี","ก.1","ROADM","-","1","-","-","-","-","1","-","SLA-2"],
-  ["A",9,"กฟส.เมืองสระบุรี","ก.1","ROADM","-","1","-","-","-","-","1","1","SLA-2"],
-  ["A",10,"สฟฟ.เสนา","ก.1","ROADM","-","1","-","-","-","-","1","-","SLA-2"],
-  ["A",11,"สฟฟ.องค์รักษ์ (1)","ก.1","ROADM","-","-","1","-","-","-","-","1","SLA-2"],
-  ["A",12,"สฟฟ.องค์รักษ์ (2)","ก.1","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",13,"กฟส.นาดี","ก.1","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",14,"สฟฟ.บางขันธ์ 1","ก.1","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",15,"สฟฟ.บางพระครู","ก.1","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",16,"สฟฟ.หนองปลิง","ก.1","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",17,"สฟฟ.นครนายก (1)","ก.1","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",18,"สฟฟ.ปราจีนบุรี (1)","ก.1","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",19,"สฟฟ.มวกเหล็ก (1)","ก.1","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",20,"สฟฟ.ธัญบุรี","ก.1","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",21,"สฟฟ.รังสิตใต้","ก.1","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",22,"กฟส.เมืองปทุมธานี","ก.1","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",23,"สฟฟ.ไทรน้อย (1)","ก.1","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",24,"สฟฟ.ไทรน้อย (2)","ก.1","ILA","1","-","-","-","-","-","-","-","SLA-3"],
-  ["A",25,"สฟฟ.วังน้ำเย็น","ก.1","ILA","1","-","-","-","-","-","-","-","SLA-3"],
-  ["A",26,"สฟฟ.สระแก้ว","ก.1","ILA","1","-","-","-","-","-","-","-","SLA-3"],
-  ["A",27,"สฟฟ.อ่างทอง","ก.1","ILA","1","-","-","-","-","-","-","-","SLA-3"],
-  ["A",28,"ศจฟ.กฟก.2 (ชลบุรี) (1)","ก.2","ROADM","-","1","-","-","-","-","1","-","SLA-1"],
-  ["A",29,"สฟฟ.แกลง","ก.2","ROADM","1","-","-","-","-","-","1","-","SLA-2"],
-  ["A",30,"สฟฟ.ฉะเชิงเทรา 1","ก.2","ROADM","1","-","-","-","-","-","1","-","SLA-2"],
-  ["A",31,"สฟฟ.จันทบุรี","ก.2","ROADM","1","-","-","-","-","-","1","-","SLA-2"],
-  ["A",32,"สฟฟ.บ้านบึง","ก.2","ROADM","1","-","-","-","-","-","1","-","SLA-2"],
-  ["A",33,"สฟฟ.คลองใหม่","ก.2","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",34,"กฟส.บ้านบึง","ก.2","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",35,"สฟฟ.หนองใหญ่","ก.2","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",36,"สฟฟ.คลองขวาง (1)","ก.2","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",37,"สฟฟ.คลองขวาง (2)","ก.2","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",38,"สฟฟ.โป่งน้ำร้อน","ก.2","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",39,"สฟฟ.พนมสารคาม","ก.2","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",40,"ศจฟ.กฟก.3 (นครปฐม) (1)","ก.3","ROADM","-","1","-","-","-","-","1","-","SLA-1"],
-  ["A",41,"กฟส.เมืองสุพรรณบุรี","ก.3","ROADM","1","-","-","-","-","-","1","-","SLA-2"],
-  ["A",42,"สฟฟ.กระทุ่มแบน 1","ก.3","ROADM","1","-","-","-","-","-","1","-","SLA-2"],
-  ["A",43,"สฟฟ.บางเลน (1)","ก.3","ROADM","-","1","-","-","-","-","-","1","SLA-2"],
-  ["A",44,"สฟฟ.บางเลน (2)","ก.3","ILA","1","-","-","-","-","-","-","-","SLA-3"],
-  ["A",45,"สฟฟ.อู่ทอง","ก.3","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",46,"คลังพัสดุกาญจนบุรี","ก.3","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",47,"สฟฟ.สมุทรสาคร 4","ก.3","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",48,"สฟฟ.ศาลายา (1)","ก.3","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",49,"สฟฟ.ศาลายา (2)","ก.3","ILA","-","1","-","-","-","-","-","-","SLA-3"],
-  ["A",50,"สฟฟ.กำแพงแสน","ก.3","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",51,"ศจฟ.กฟต.1 (เพชรบุรี) (1)","ต.1","ROADM","-","1","-","-","-","-","1","-","SLA-1"],
-  ["A",52,"สฟฟ.สมุทรสงคราม","ต.1","ROADM","1","-","-","-","-","-","1","-","SLA-2"],
-  ["A",53,"สฟฟ.บ้านโป่ง 2","ต.1","ROADM","1","-","-","-","-","-","1","-","SLA-2"],
-  ["A",54,"สฟฟ.โพธาราม","ต.1","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",55,"สฟฟ.ปากท่อ","ต.1","ILA","1","-","-","-","-","-","1","-","SLA-3"],
-  ["A",56,"สนญ.กฟภ.ศสฟ. (SMC)","สนญ.","ROADM","-","1","-","-","-","-","1","1","SLA-1"],
-  ["A",57,"สนญ.กฟภ.อสก.3 ชั้น 9","สนญ.","ROADM","-","1","-","-","-","-","1","-","SLA-1"],
-  ["A",58,"ศูนย์ข้อมูล (Data Center) (1)","สนญ.","-","-","-","1","1","-","-","-","-","SLA-1"],
-  ["A",59,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (1)","สนญ.","-","-","-","1","1","-","-","-","-","SLA-1"],
-  ["A",60,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (3)","สนญ.","ROADM","-","1","-","-","-","-","-","1","SLA-1"],
-  ["A",61,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (4)","สนญ.","ILA","1","-","-","-","-","-","-","-","SLA-1"],
-  ["B",1,"ศูนย์ข้อมูล (Data Center) (1)","สนญ.","ROADM","-","1","-","-","-","-","-","1","SLA-1"],
-  ["B",2,"ศูนย์ข้อมูล (Data Center) (1)","สนญ.","-","-","-","-","-","1","1","-","-","SLA-1"],
-  ["B",3,"ศูนย์ข้อมูล (Data Center) (2)","สนญ.","ROADM","-","1","-","-","-","-","-","-","SLA-1"],
-  ["B",4,"ศูนย์ข้อมูล (Data Center) (2)","สนญ.","-","-","-","-","-","-","1","-","-","SLA-1"],
-  ["B",5,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (1)","สนญ.","ROADM","-","1","-","-","-","-","-","-","SLA-1"],
-  ["B",6,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (1)","สนญ.","-","-","-","-","-","1","1","-","-","SLA-1"],
-  ["B",7,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (2)","สนญ.","ROADM","-","1","-","-","-","-","-","-","SLA-1"],
-  ["B",8,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (2)","สนญ.","-","-","-","-","-","-","1","-","-","SLA-1"],
-  ["B",9,"ศจฟ.กฟน.3 (ลพบุรี) (1)","น.3","-","-","-","-","-","1","1","-","2","SLA-1"],
-  ["B",10,"ศจฟ.กฟน.3 (ลพบุรี) (2)","น.3","-","-","-","-","-","-","1","-","-","SLA-1"],
-  ["B",11,"ศจฟ.กฟฉ.3 (นครราชสีมา) (1)","ฉ.3","-","-","-","-","-","1","1","-","2","SLA-1"],
-  ["B",12,"ศจฟ.กฟฉ.3 (นครราชสีมา) (2)","ฉ.3","-","-","-","-","-","-","1","-","-","SLA-1"],
-  ["B",13,"ศจฟ.กฟก.1 (อยุธยา) (1)","ก.1","-","-","-","-","-","1","1","-","2","SLA-1"],
-  ["B",14,"ศจฟ.กฟก.1 (อยุธยา) (2)","ก.1","-","-","-","-","-","-","1","-","-","SLA-1"],
-  ["B",15,"สฟฟ.นครนายก (2)","ก.1","ILA","-","1","-","-","-","-","-","-","SLA-3"],
-  ["B",16,"สฟฟ.ปราจีนบุรี (2)","ก.1","ILA","-","1","-","-","-","-","-","-","SLA-3"],
-  ["B",17,"ศจฟ.กฟก.2 (ชลบุรี) (1)","ก.2","-","-","-","-","-","1","1","-","2","SLA-1"],
-  ["B",18,"ศจฟ.กฟก.2 (ชลบุรี) (2)","ก.2","-","-","-","-","-","-","1","-","-","SLA-1"],
-  ["B",19,"ศจฟ.กฟก.3 (นครปฐม) (1)","ก.3","-","-","-","-","-","1","1","-","2","SLA-1"],
-  ["B",20,"ศจฟ.กฟก.3 (นครปฐม) (2)","ก.3","-","-","-","-","-","-","1","-","-","SLA-1"],
-  ["B",21,"ศจฟ.กฟต.1 (เพชรบุรี) (1)","ต.1","-","-","-","-","-","1","1","-","2","SLA-1"],
-  ["B",22,"ศจฟ.กฟต.1 (เพชรบุรี) (1) [ซ้ำในต้นฉบับ]","ต.1","-","-","-","-","-","-","1","-","-","SLA-1"]
+// Group A: [no, name, area, type, ons, ncs, ucsc, c9300, powerOne, moduflex, sla]
+const GROUP_A = [
+  [1,"ศจฟ.กฟน.3 (ลพบุรี) (1)","น.3","ROADM","-","1","-","-","1","-","SLA-1"],
+  [2,"ศจฟ.กฟฉ.3 (นครราชสีมา) (1)","ฉ.3","ROADM","-","1","-","-","1","1","SLA-1"],
+  [3,"สฟฟ.ปากช่อง 1 (1)","ฉ.3","ILA","1","-","-","-","1","-","SLA-3"],
+  [4,"กฟส.สีคิ้ว (1)","ฉ.3","ILA","1","-","-","-","1","-","SLA-3"],
+  [5,"กฟส.วังน้ำเขียว","ฉ.3","ILA","1","-","-","-","1","-","SLA-3"],
+  [6,"กฟส.ปักธงชัย","ฉ.3","ILA","1","-","-","-","1","-","SLA-3"],
+  [7,"ศจฟ.กฟก.1 (อยุธยา) (1)","ก.1","ROADM","-","1","-","-","1","-","SLA-1"],
+  [8,"สฟฟ.นนทรี","ก.1","ROADM","-","1","-","-","1","-","SLA-2"],
+  [9,"กฟส.เมืองสระบุรี","ก.1","ROADM","-","1","-","-","1","1","SLA-2"],
+  [10,"สฟฟ.เสนา","ก.1","ROADM","-","1","-","-","1","-","SLA-2"],
+  [11,"สฟฟ.องค์รักษ์ (1)","ก.1","ROADM","-","-","1","-","-","1","SLA-2"],
+  [12,"สฟฟ.องค์รักษ์ (2)","ก.1","ILA","1","-","-","-","1","-","SLA-3"],
+  [13,"กฟส.นาดี","ก.1","ILA","1","-","-","-","1","-","SLA-3"],
+  [14,"สฟฟ.บางขันธ์ 1","ก.1","ILA","1","-","-","-","1","-","SLA-3"],
+  [15,"สฟฟ.บางพระครู","ก.1","ILA","1","-","-","-","1","-","SLA-3"],
+  [16,"สฟฟ.หนองปลิง","ก.1","ILA","1","-","-","-","1","-","SLA-3"],
+  [17,"สฟฟ.นครนายก (1)","ก.1","ILA","1","-","-","-","1","-","SLA-3"],
+  [18,"สฟฟ.ปราจีนบุรี (1)","ก.1","ILA","1","-","-","-","1","-","SLA-3"],
+  [19,"สฟฟ.มวกเหล็ก (1)","ก.1","ILA","1","-","-","-","1","-","SLA-3"],
+  [20,"สฟฟ.ธัญบุรี","ก.1","ILA","1","-","-","-","1","-","SLA-3"],
+  [21,"สฟฟ.รังสิตใต้","ก.1","ILA","1","-","-","-","1","-","SLA-3"],
+  [22,"กฟส.เมืองปทุมธานี","ก.1","ILA","1","-","-","-","1","-","SLA-3"],
+  [23,"สฟฟ.ไทรน้อย (1)","ก.1","ILA","1","-","-","-","1","-","SLA-3"],
+  [24,"สฟฟ.ไทรน้อย (2)","ก.1","ILA","1","-","-","-","-","-","SLA-3"],
+  [25,"สฟฟ.วังน้ำเย็น","ก.1","ILA","1","-","-","-","-","-","SLA-3"],
+  [26,"สฟฟ.สระแก้ว","ก.1","ILA","1","-","-","-","-","-","SLA-3"],
+  [27,"สฟฟ.อ่างทอง","ก.1","ILA","1","-","-","-","-","-","SLA-3"],
+  [28,"ศจฟ.กฟก.2 (ชลบุรี) (1)","ก.2","ROADM","-","1","-","-","1","-","SLA-1"],
+  [29,"สฟฟ.แกลง","ก.2","ROADM","1","-","-","-","1","-","SLA-2"],
+  [30,"สฟฟ.ฉะเชิงเทรา 1","ก.2","ROADM","1","-","-","-","1","-","SLA-2"],
+  [31,"สฟฟ.จันทบุรี","ก.2","ROADM","1","-","-","-","1","-","SLA-2"],
+  [32,"สฟฟ.บ้านบึง","ก.2","ROADM","1","-","-","-","1","-","SLA-2"],
+  [33,"สฟฟ.คลองใหม่","ก.2","ILA","1","-","-","-","1","-","SLA-3"],
+  [34,"กฟส.บ้านบึง","ก.2","ILA","1","-","-","-","1","-","SLA-3"],
+  [35,"สฟฟ.หนองใหญ่","ก.2","ILA","1","-","-","-","1","-","SLA-3"],
+  [36,"สฟฟ.คลองขวาง (1)","ก.2","ILA","1","-","-","-","1","-","SLA-3"],
+  [37,"สฟฟ.คลองขวาง (2)","ก.2","ILA","1","-","-","-","1","-","SLA-3"],
+  [38,"สฟฟ.โป่งน้ำร้อน","ก.2","ILA","1","-","-","-","1","-","SLA-3"],
+  [39,"สฟฟ.พนมสารคาม","ก.2","ILA","1","-","-","-","1","-","SLA-3"],
+  [40,"ศจฟ.กฟก.3 (นครปฐม) (1)","ก.3","ROADM","-","1","-","-","1","-","SLA-1"],
+  [41,"กฟส.เมืองสุพรรณบุรี","ก.3","ROADM","1","-","-","-","1","-","SLA-2"],
+  [42,"สฟฟ.กระทุ่มแบน 1","ก.3","ROADM","1","-","-","-","1","-","SLA-2"],
+  [43,"สฟฟ.บางเลน (1)","ก.3","ROADM","-","1","-","-","-","1","SLA-2"],
+  [44,"สฟฟ.บางเลน (2)","ก.3","ILA","1","-","-","-","-","-","SLA-3"],
+  [45,"สฟฟ.อู่ทอง","ก.3","ILA","1","-","-","-","1","-","SLA-3"],
+  [46,"คลังพัสดุกาญจนบุรี","ก.3","ILA","1","-","-","-","1","-","SLA-3"],
+  [47,"สฟฟ.สมุทรสาคร 4","ก.3","ILA","1","-","-","-","1","-","SLA-3"],
+  [48,"สฟฟ.ศาลายา (1)","ก.3","ILA","1","-","-","-","1","-","SLA-3"],
+  [49,"สฟฟ.ศาลายา (2)","ก.3","ILA","-","1","-","-","-","-","SLA-3"],
+  [50,"สฟฟ.กำแพงแสน","ก.3","ILA","1","-","-","-","1","-","SLA-3"],
+  [51,"ศจฟ.กฟต.1 (เพชรบุรี) (1)","ต.1","ROADM","-","1","-","-","1","-","SLA-1"],
+  [52,"สฟฟ.สมุทรสงคราม","ต.1","ROADM","1","-","-","-","1","-","SLA-2"],
+  [53,"สฟฟ.บ้านโป่ง 2","ต.1","ROADM","1","-","-","-","1","-","SLA-2"],
+  [54,"สฟฟ.โพธาราม","ต.1","ILA","1","-","-","-","1","-","SLA-3"],
+  [55,"สฟฟ.ปากท่อ","ต.1","ILA","1","-","-","-","1","-","SLA-3"],
+  [56,"สนญ.กฟภ.ศสฟ. (SMC)","สนญ.","ROADM","-","1","-","-","1","1","SLA-1"],
+  [57,"สนญ.กฟภ.อสก.3 ชั้น 9","สนญ.","ROADM","-","1","-","-","1","-","SLA-1"],
+  [58,"ศูนย์ข้อมูล (Data Center) (1)","สนญ.","-","-","-","1","1","-","-","SLA-1"],
+  [59,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (1)","สนญ.","-","-","-","1","1","-","-","SLA-1"],
+  [60,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (3)","สนญ.","ROADM","-","1","-","-","-","1","SLA-1"],
+  [61,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (4)","สนญ.","ILA","1","-","-","-","-","-","SLA-1"]
 ];
 
+// Group B: [no, name, area, type, ons, ncs, asr9910, asr920, moduflex, sla]
+const GROUP_B = [
+  [1,"ศูนย์ข้อมูล (Data Center) (1)","สนญ.","ROADM","-","1","-","-","1","SLA-1"],
+  [2,"ศูนย์ข้อมูล (Data Center) (1)","สนญ.","-","-","-","1","1","-","SLA-1"],
+  [3,"ศูนย์ข้อมูล (Data Center) (2)","สนญ.","ROADM","-","1","-","-","-","SLA-1"],
+  [4,"ศูนย์ข้อมูล (Data Center) (2)","สนญ.","-","-","-","-","1","-","SLA-1"],
+  [5,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (1)","สนญ.","ROADM","-","1","-","-","-","SLA-1"],
+  [6,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (1)","สนญ.","-","-","-","1","1","-","SLA-1"],
+  [7,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (2)","สนญ.","ROADM","-","1","-","-","-","SLA-1"],
+  [8,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (2)","สนญ.","-","-","-","-","1","-","SLA-1"],
+  [9,"ศจฟ.กฟน.3 (ลพบุรี) (1)","น.3","-","-","-","1","1","2","SLA-1"],
+  [10,"ศจฟ.กฟน.3 (ลพบุรี) (2)","น.3","-","-","-","-","1","-","SLA-1"],
+  [11,"ศจฟ.กฟฉ.3 (นครราชสีมา) (1)","ฉ.3","-","-","-","1","1","2","SLA-1"],
+  [12,"ศจฟ.กฟฉ.3 (นครราชสีมา) (2)","ฉ.3","-","-","-","-","1","-","SLA-1"],
+  [13,"ศจฟ.กฟก.1 (อยุธยา) (1)","ก.1","-","-","-","1","1","2","SLA-1"],
+  [14,"ศจฟ.กฟก.1 (อยุธยา) (2)","ก.1","-","-","-","-","1","-","SLA-1"],
+  [15,"สฟฟ.นครนายก (2)","ก.1","ILA","-","1","-","-","-","SLA-3"],
+  [16,"สฟฟ.ปราจีนบุรี (2)","ก.1","ILA","-","1","-","-","-","SLA-3"],
+  [17,"ศจฟ.กฟก.2 (ชลบุรี) (1)","ก.2","-","-","-","1","1","2","SLA-1"],
+  [18,"ศจฟ.กฟก.2 (ชลบุรี) (2)","ก.2","-","-","-","-","1","-","SLA-1"],
+  [19,"ศจฟ.กฟก.3 (นครปฐม) (1)","ก.3","-","-","-","1","1","2","SLA-1"],
+  [20,"ศจฟ.กฟก.3 (นครปฐม) (2)","ก.3","-","-","-","-","1","-","SLA-1"],
+  [21,"ศจฟ.กฟต.1 (เพชรบุรี) (1)","ต.1","-","-","-","1","1","2","SLA-1"],
+  [22,"ศจฟ.กฟต.1 (เพชรบุรี) (1) [ซ้ำในต้นฉบับ]","ต.1","-","-","-","-","1","-","SLA-1"]
+];
+
+let activeGroup = 'A';
+
 const qEl = document.getElementById('q');
-const grpEl = document.getElementById('groupFilter');
 const areaEl = document.getElementById('areaFilter');
 const slaEl = document.getElementById('slaFilter');
 const eqEl = document.getElementById('eqFilter');
+const thead = document.getElementById('thead');
 const tbody = document.getElementById('tbody');
 const countEl = document.getElementById('count');
 const summaryEl = document.getElementById('summary');
+const noteEl = document.getElementById('groupNote');
+const tabs = [...document.querySelectorAll('.tab-btn')];
 const chips = [...document.querySelectorAll('.chip')];
 
-function hasEq(val) {
-  return val !== '-' && val !== '';
-}
+const EQ_OPTIONS = {
+  A: [
+    ['ALL', 'ทุกอุปกรณ์ (Group A)'],
+    ['ons', 'มี DWDM ONS 15454'],
+    ['ncs', 'มี DWDM NCS 2006'],
+    ['ucsc', 'มี UCSC-C220-M5SX'],
+    ['c9300', 'มี C9300'],
+    ['p1', 'มี Rectifier Power One'],
+    ['modu', 'มี Rectifier Moduflex']
+  ],
+  B: [
+    ['ALL', 'ทุกอุปกรณ์ (Group B)'],
+    ['ons', 'มี DWDM ONS 15454'],
+    ['ncs', 'มี DWDM NCS 2006'],
+    ['asr9910', 'มี IP Core Router ASR 9910'],
+    ['asr920', 'มี Router ASR 920'],
+    ['modu', 'มี Rectifier Moduflex']
+  ]
+};
 
-function fmtEq(val) {
-  if (val === '-') return '<span class="muted-dash">—</span>';
-  return `<span class="eq-on">${val}</span>`;
-}
+function hasEq(v) { return v !== '-' && v !== ''; }
+function fmtEq(v) { return v === '-' ? '<span class="muted-dash">—</span>' : `<span class="eq-on">${v}</span>`; }
+function fmtType(v) { return v === '-' ? '<span class="muted-dash">—</span>' : v; }
 
 function syncChips(area) {
   chips.forEach(c => c.classList.toggle('active', c.dataset.area === area));
 }
 
+function setupGroupUI() {
+  tabs.forEach(t => {
+    const isAct = t.dataset.group === activeGroup;
+    t.classList.toggle('active', isAct);
+    t.setAttribute('aria-selected', String(isAct));
+  });
+
+  eqEl.innerHTML = EQ_OPTIONS[activeGroup].map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+
+  if (activeGroup === 'A') {
+    noteEl.innerHTML = '<strong>Group A (61 รายการ):</strong> คอลัมน์อุปกรณ์ประกอบด้วย DWDM ONS 15454, DWDM NCS 2006, NMS Server UCSC-C220-M5SX, NMS Switch C9300, Rectifier Power One และ Rectifier Moduflex';
+    thead.innerHTML = `<tr>
+      <th>ที่</th><th>พื้นที่ดำเนินการ</th><th>พื้นที่</th><th>ประเภท DWDM</th>
+      <th>DWDM ONS 15454</th><th>DWDM NCS 2006</th><th>UCSC-C220-M5SX</th>
+      <th>C9300</th><th>Rectifier Power One</th><th>Rectifier Moduflex</th><th>SLA</th>
+    </tr>`;
+  } else {
+    noteEl.innerHTML = '<strong>Group B (22 รายการ):</strong> คอลัมน์อุปกรณ์ประกอบด้วย DWDM ONS 15454, DWDM NCS 2006, IP Core Router ASR 9910, Router ASR 920 และ Rectifier Moduflex · ลำดับ 21–22 ระบุชื่อซ้ำกับลำดับ 21 ในรูปต้นฉบับ';
+    thead.innerHTML = `<tr>
+      <th>ที่</th><th>พื้นที่ดำเนินการ</th><th>พื้นที่</th><th>ประเภท DWDM</th>
+      <th>DWDM ONS 15454</th><th>DWDM NCS 2006</th><th>ASR 9910</th>
+      <th>ASR 920</th><th>Rectifier Moduflex</th><th>SLA</th>
+    </tr>`;
+  }
+}
+
 function render() {
   const q = qEl.value.trim().toLowerCase();
-  const grp = grpEl.value;
   const area = areaEl.value;
   const sla = slaEl.value;
   const eq = eqEl.value;
 
-  const list = ROWS.filter(r => {
-    if (grp !== 'ALL' && r[0] !== grp) return false;
-    if (area !== 'ALL' && r[3] !== area) return false;
-    if (sla !== 'ALL' && r[13] !== sla) return false;
-    if (eq === 'ons' && !hasEq(r[5])) return false;
-    if (eq === 'ncs' && !hasEq(r[6])) return false;
-    if (eq === 'ucsc' && !hasEq(r[7])) return false;
-    if (eq === 'c9300' && !hasEq(r[8])) return false;
-    if (eq === 'asr9910' && !hasEq(r[9])) return false;
-    if (eq === 'asr920' && !hasEq(r[10])) return false;
-    if (eq === 'p1' && !hasEq(r[11])) return false;
-    if (eq === 'modu' && !hasEq(r[12])) return false;
-    if (q) {
-      const hay = `${r[0]} ${r[1]} ${r[2]} ${r[3]} ${r[4]} ONS:${r[5]} NCS:${r[6]} UCSC:${r[7]} C9300:${r[8]} ASR9910:${r[9]} ASR920:${r[10]} PowerOne:${r[11]} Moduflex:${r[12]} ${r[13]}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
+  if (activeGroup === 'A') {
+    const list = GROUP_A.filter(r => {
+      if (area !== 'ALL' && r[2] !== area) return false;
+      if (sla !== 'ALL' && r[10] !== sla) return false;
+      if (eq === 'ons' && !hasEq(r[4])) return false;
+      if (eq === 'ncs' && !hasEq(r[5])) return false;
+      if (eq === 'ucsc' && !hasEq(r[6])) return false;
+      if (eq === 'c9300' && !hasEq(r[7])) return false;
+      if (eq === 'p1' && !hasEq(r[8])) return false;
+      if (eq === 'modu' && !hasEq(r[9])) return false;
+      if (q && !r.join(' ').toLowerCase().includes(q)) return false;
+      return true;
+    });
 
-  const cA = list.filter(r => r[0] === 'A').length;
-  const cB = list.filter(r => r[0] === 'B').length;
-  const cOns = list.filter(r => hasEq(r[5])).length;
-  const cNcs = list.filter(r => hasEq(r[6])).length;
-  const cP1 = list.filter(r => hasEq(r[11])).length;
-  const cModu = list.filter(r => hasEq(r[12])).length;
+    const cOns = list.filter(r => hasEq(r[4])).length;
+    const cNcs = list.filter(r => hasEq(r[5])).length;
+    const cP1 = list.filter(r => hasEq(r[8])).length;
+    const cModu = list.filter(r => hasEq(r[9])).length;
 
-  countEl.textContent = `พบ ${list.length} / ${ROWS.length} รายการ (Group A: ${cA} · Group B: ${cB})`;
-  summaryEl.textContent = `ONS 15454: ${cOns} · NCS 2006: ${cNcs} · Power One: ${cP1} · Moduflex: ${cModu}`;
+    countEl.textContent = `Group A: พบ ${list.length} / ${GROUP_A.length} รายการ`;
+    summaryEl.textContent = `ONS 15454: ${cOns} · NCS 2006: ${cNcs} · Power One: ${cP1} · Moduflex: ${cModu}`;
 
-  tbody.innerHTML = list.map(r => {
-    const grpCls = r[0] === 'A' ? 'grp-a' : 'grp-b';
-    const slaCls = r[13] === 'SLA-1' ? 'sla-1' : (r[13] === 'SLA-2' ? 'sla-2' : 'sla-3');
-    return `<tr>
-      <td><span class="tag ${grpCls}">Group ${r[0]}</span></td>
-      <td>${r[1]}</td>
-      <td class="name"><strong>${r[2]}</strong></td>
-      <td><code>${r[3]}</code></td>
-      <td>${r[4] === '-' ? '<span class="muted-dash">—</span>' : r[4]}</td>
-      <td>${fmtEq(r[5])}</td>
-      <td>${fmtEq(r[6])}</td>
-      <td>${fmtEq(r[7])}</td>
-      <td>${fmtEq(r[8])}</td>
-      <td>${fmtEq(r[9])}</td>
-      <td>${fmtEq(r[10])}</td>
-      <td>${fmtEq(r[11])}</td>
-      <td>${fmtEq(r[12])}</td>
-      <td><span class="tag ${slaCls}">${r[13]}</span></td>
-    </tr>`;
-  }).join('');
+    tbody.innerHTML = list.map(r => {
+      const slaCls = r[10] === 'SLA-1' ? 'sla-1' : (r[10] === 'SLA-2' ? 'sla-2' : 'sla-3');
+      return `<tr>
+        <td>${r[0]}</td><td class="name"><strong>${r[1]}</strong></td><td><code>${r[2]}</code></td>
+        <td>${fmtType(r[3])}</td><td>${fmtEq(r[4])}</td><td>${fmtEq(r[5])}</td><td>${fmtEq(r[6])}</td>
+        <td>${fmtEq(r[7])}</td><td>${fmtEq(r[8])}</td><td>${fmtEq(r[9])}</td>
+        <td><span class="tag ${slaCls}">${r[10]}</span></td>
+      </tr>`;
+    }).join('');
+  } else {
+    const list = GROUP_B.filter(r => {
+      if (area !== 'ALL' && r[2] !== area) return false;
+      if (sla !== 'ALL' && r[9] !== sla) return false;
+      if (eq === 'ons' && !hasEq(r[4])) return false;
+      if (eq === 'ncs' && !hasEq(r[5])) return false;
+      if (eq === 'asr9910' && !hasEq(r[6])) return false;
+      if (eq === 'asr920' && !hasEq(r[7])) return false;
+      if (eq === 'modu' && !hasEq(r[8])) return false;
+      if (q && !r.join(' ').toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const cOns = list.filter(r => hasEq(r[4])).length;
+    const cNcs = list.filter(r => hasEq(r[5])).length;
+    const c9910 = list.filter(r => hasEq(r[6])).length;
+    const c920 = list.filter(r => hasEq(r[7])).length;
+    const cModu = list.filter(r => hasEq(r[8])).length;
+
+    countEl.textContent = `Group B: พบ ${list.length} / ${GROUP_B.length} รายการ`;
+    summaryEl.textContent = `ONS 15454: ${cOns} · NCS 2006: ${cNcs} · ASR 9910: ${c9910} · ASR 920: ${c920} · Moduflex: ${cModu}`;
+
+    tbody.innerHTML = list.map(r => {
+      const slaCls = r[9] === 'SLA-1' ? 'sla-1' : (r[9] === 'SLA-2' ? 'sla-2' : 'sla-3');
+      return `<tr>
+        <td>${r[0]}</td><td class="name"><strong>${r[1]}</strong></td><td><code>${r[2]}</code></td>
+        <td>${fmtType(r[3])}</td><td>${fmtEq(r[4])}</td><td>${fmtEq(r[5])}</td><td>${fmtEq(r[6])}</td>
+        <td>${fmtEq(r[7])}</td><td>${fmtEq(r[8])}</td><td><span class="tag ${slaCls}">${r[9]}</span></td>
+      </tr>`;
+    }).join('');
+  }
 }
 
+tabs.forEach(t => t.addEventListener('click', () => {
+  activeGroup = t.dataset.group;
+  setupGroupUI();
+  render();
+}));
 chips.forEach(c => c.addEventListener('click', () => {
   areaEl.value = c.dataset.area;
   syncChips(c.dataset.area);
   render();
 }));
 areaEl.addEventListener('change', () => { syncChips(areaEl.value); render(); });
-[qEl, grpEl, slaEl, eqEl].forEach(el => el.addEventListener('input', render));
+[qEl, slaEl, eqEl].forEach(el => el.addEventListener('input', render));
+
+setupGroupUI();
 render();
 </script>
 </body>
