@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ค้นหา Node TOR ปี 2570 (แยก Group A &amp; Group B)</title>
+  <title>ค้นหา Node TOR ปี 2570 (แยกแท็บ Group A &amp; Group B)</title>
   <style>
     :root {
       --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8;
@@ -17,10 +17,12 @@
     nav a.active { background:#0284c7; border-color:#38bdf8; color:#fff; font-weight:600; }
     h1 { margin:0 0 6px; font-size:1.5rem; }
     .sub { color:var(--muted); margin-bottom:14px; font-size:0.92rem; }
-    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
-    .tab-btn { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 16px; font-size:0.95rem; font-weight:600; cursor:pointer; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; border-bottom:1px solid var(--border); padding-bottom:10px; }
+    .tab-btn { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:10px 10px 0 0; padding:10px 18px; font-size:0.95rem; font-weight:600; cursor:pointer; }
     .tab-btn.active[data-group="A"] { background:#0f766e; border-color:#2dd4bf; color:#fff; }
     .tab-btn.active[data-group="B"] { background:#3730a3; border-color:#818cf8; color:#fff; }
+    .tabpanel { display:none; }
+    .tabpanel.active { display:block; }
     .warn { background:rgba(250,204,21,0.12); border:1px solid rgba(250,204,21,0.45); color:#fef08a; border-radius:10px; padding:10px 12px; margin-bottom:14px; font-size:0.88rem; }
     .controls { display:grid; grid-template-columns:2fr repeat(3, minmax(150px, 1fr)); gap:10px; margin-bottom:12px; }
     input, select { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 12px; font-size:0.92rem; width:100%; }
@@ -52,60 +54,138 @@
     <a href="./tor-nodes.html" class="active">Node TOR ปี 2570 (A/B)</a>
   </nav>
 
-  <h1>ค้นหารายชื่อ Node ตาม TOR ปี 2570 (แยก Group A &amp; Group B)</h1>
-  <div class="sub">SLA-1 = 4 ชม. · SLA-2 = 6 ชม. · SLA-3 (ILA) = 8 ชม. · แยกตารางและคอลัมน์อุปกรณ์ตามกลุ่มชัดเจน</div>
+  <h1>ค้นหารายชื่อ Node ตาม TOR ปี 2570</h1>
+  <div class="sub">SLA-1 = 4 ชม. · SLA-2 = 6 ชม. · SLA-3 (ILA) = 8 ชม. · แยกเป็นแท็บ Group A และแท็บ Group B</div>
 
-  <div class="tabs" role="tablist">
-    <button class="tab-btn active" data-group="A" role="tab" aria-selected="true">Node Group A (61 รายการ)</button>
-    <button class="tab-btn" data-group="B" role="tab" aria-selected="false">Node Group B (22 รายการ)</button>
+  <div class="tabs" role="tablist" aria-label="เลือกกลุ่ม Node">
+    <button id="tabA" class="tab-btn active" data-group="A" role="tab" aria-selected="true" aria-controls="panelA">แท็บ Group A (61 รายการ)</button>
+    <button id="tabB" class="tab-btn" data-group="B" role="tab" aria-selected="false" aria-controls="panelB">แท็บ Group B (22 รายการ)</button>
   </div>
 
-  <div class="warn" id="groupNote"></div>
-
-  <div class="controls">
-    <input id="q" type="search" placeholder="ค้นหาชื่อสถานี, พื้นที่, ประเภท, SLA, อุปกรณ์...">
-    <select id="areaFilter">
-      <option value="ALL">ทุกพื้นที่</option>
-      <option value="สนญ.">สนญ.</option>
-      <option value="น.3">น.3</option>
-      <option value="ฉ.3">ฉ.3</option>
-      <option value="ก.1">ก.1</option>
-      <option value="ก.2">ก.2</option>
-      <option value="ก.3">ก.3</option>
-      <option value="ต.1">ต.1</option>
-    </select>
-    <select id="slaFilter">
-      <option value="ALL">ทุก SLA</option>
-      <option value="SLA-1">SLA-1 (4 ชม.)</option>
-      <option value="SLA-2">SLA-2 (6 ชม.)</option>
-      <option value="SLA-3">SLA-3 (8 ชม.)</option>
-    </select>
-    <select id="eqFilter"></select>
-  </div>
-
-  <div class="quick-areas" id="chips">
-    <button class="chip active" data-area="ALL">ทั้งหมด</button>
-    <button class="chip" data-area="สนญ.">สนญ.</button>
-    <button class="chip" data-area="น.3">น.3</button>
-    <button class="chip" data-area="ฉ.3">ฉ.3</button>
-    <button class="chip" data-area="ก.1">ก.1</button>
-    <button class="chip" data-area="ก.2">ก.2</button>
-    <button class="chip" data-area="ก.3">ก.3</button>
-    <button class="chip" data-area="ต.1">ต.1</button>
-  </div>
-
-  <div class="card">
-    <div class="meta">
-      <div id="count"></div>
-      <div id="summary"></div>
+  <!-- แท็บ Group A -->
+  <section id="panelA" class="tabpanel active" role="tabpanel" aria-labelledby="tabA">
+    <div class="warn">
+      <strong>Group A (61 รายการ):</strong> อุปกรณ์ประกอบด้วย DWDM ONS 15454, DWDM NCS 2006, NMS Server UCSC-C220-M5SX, NMS Switch C9300, Rectifier Power One และ Rectifier Moduflex
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead id="thead"></thead>
-        <tbody id="tbody"></tbody>
-      </table>
+    <div class="controls">
+      <input id="qA" type="search" placeholder="ค้นหาใน Group A (ชื่อสถานี, พื้นที่, ประเภท, SLA, อุปกรณ์)...">
+      <select id="areaA">
+        <option value="ALL">ทุกพื้นที่</option>
+        <option value="สนญ.">สนญ.</option>
+        <option value="น.3">น.3</option>
+        <option value="ฉ.3">ฉ.3</option>
+        <option value="ก.1">ก.1</option>
+        <option value="ก.2">ก.2</option>
+        <option value="ก.3">ก.3</option>
+        <option value="ต.1">ต.1</option>
+      </select>
+      <select id="slaA">
+        <option value="ALL">ทุก SLA</option>
+        <option value="SLA-1">SLA-1 (4 ชม.)</option>
+        <option value="SLA-2">SLA-2 (6 ชม.)</option>
+        <option value="SLA-3">SLA-3 (8 ชม.)</option>
+      </select>
+      <select id="eqA">
+        <option value="ALL">ทุกอุปกรณ์ (Group A)</option>
+        <option value="ons">มี DWDM ONS 15454</option>
+        <option value="ncs">มี DWDM NCS 2006</option>
+        <option value="ucsc">มี UCSC-C220-M5SX</option>
+        <option value="c9300">มี C9300</option>
+        <option value="p1">มี Rectifier Power One</option>
+        <option value="modu">มี Rectifier Moduflex</option>
+      </select>
     </div>
-  </div>
+    <div class="quick-areas" data-target="A">
+      <button class="chip active" data-area="ALL">ทั้งหมด</button>
+      <button class="chip" data-area="สนญ.">สนญ.</button>
+      <button class="chip" data-area="น.3">น.3</button>
+      <button class="chip" data-area="ฉ.3">ฉ.3</button>
+      <button class="chip" data-area="ก.1">ก.1</button>
+      <button class="chip" data-area="ก.2">ก.2</button>
+      <button class="chip" data-area="ก.3">ก.3</button>
+      <button class="chip" data-area="ต.1">ต.1</button>
+    </div>
+    <div class="card">
+      <div class="meta">
+        <div id="countA"></div>
+        <div id="summaryA"></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ที่</th><th>พื้นที่ดำเนินการ</th><th>พื้นที่</th><th>ประเภท DWDM</th>
+              <th>DWDM ONS 15454</th><th>DWDM NCS 2006</th><th>UCSC-C220-M5SX</th>
+              <th>C9300</th><th>Rectifier Power One</th><th>Rectifier Moduflex</th><th>SLA</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyA"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- แท็บ Group B -->
+  <section id="panelB" class="tabpanel" role="tabpanel" aria-labelledby="tabB">
+    <div class="warn">
+      <strong>Group B (22 รายการ):</strong> อุปกรณ์ประกอบด้วย DWDM ONS 15454, DWDM NCS 2006, IP Core Router ASR 9910, Router ASR 920 และ Rectifier Moduflex · ลำดับ 21–22 ระบุชื่อซ้ำกับลำดับ 21 ในรูปต้นฉบับ
+    </div>
+    <div class="controls">
+      <input id="qB" type="search" placeholder="ค้นหาใน Group B (ชื่อสถานี, พื้นที่, ประเภท, SLA, อุปกรณ์)...">
+      <select id="areaB">
+        <option value="ALL">ทุกพื้นที่</option>
+        <option value="สนญ.">สนญ.</option>
+        <option value="น.3">น.3</option>
+        <option value="ฉ.3">ฉ.3</option>
+        <option value="ก.1">ก.1</option>
+        <option value="ก.2">ก.2</option>
+        <option value="ก.3">ก.3</option>
+        <option value="ต.1">ต.1</option>
+      </select>
+      <select id="slaB">
+        <option value="ALL">ทุก SLA</option>
+        <option value="SLA-1">SLA-1 (4 ชม.)</option>
+        <option value="SLA-2">SLA-2 (6 ชม.)</option>
+        <option value="SLA-3">SLA-3 (8 ชม.)</option>
+      </select>
+      <select id="eqB">
+        <option value="ALL">ทุกอุปกรณ์ (Group B)</option>
+        <option value="ons">มี DWDM ONS 15454</option>
+        <option value="ncs">มี DWDM NCS 2006</option>
+        <option value="asr9910">มี IP Core Router ASR 9910</option>
+        <option value="asr920">มี Router ASR 920</option>
+        <option value="modu">มี Rectifier Moduflex</option>
+      </select>
+    </div>
+    <div class="quick-areas" data-target="B">
+      <button class="chip active" data-area="ALL">ทั้งหมด</button>
+      <button class="chip" data-area="สนญ.">สนญ.</button>
+      <button class="chip" data-area="น.3">น.3</button>
+      <button class="chip" data-area="ฉ.3">ฉ.3</button>
+      <button class="chip" data-area="ก.1">ก.1</button>
+      <button class="chip" data-area="ก.2">ก.2</button>
+      <button class="chip" data-area="ก.3">ก.3</button>
+      <button class="chip" data-area="ต.1">ต.1</button>
+    </div>
+    <div class="card">
+      <div class="meta">
+        <div id="countB"></div>
+        <div id="summaryB"></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ที่</th><th>พื้นที่ดำเนินการ</th><th>พื้นที่</th><th>ประเภท DWDM</th>
+              <th>DWDM ONS 15454</th><th>DWDM NCS 2006</th><th>ASR 9910</th>
+              <th>ASR 920</th><th>Rectifier Moduflex</th><th>SLA</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyB"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
 <script>
 // Group A: [no, name, area, type, ons, ncs, ucsc, c9300, powerOne, moduflex, sla]
@@ -199,159 +279,108 @@ const GROUP_B = [
   [22,"ศจฟ.กฟต.1 (เพชรบุรี) (1) [ซ้ำในต้นฉบับ]","ต.1","-","-","-","-","1","-","SLA-1"]
 ];
 
-let activeGroup = 'A';
-
-const qEl = document.getElementById('q');
-const areaEl = document.getElementById('areaFilter');
-const slaEl = document.getElementById('slaFilter');
-const eqEl = document.getElementById('eqFilter');
-const thead = document.getElementById('thead');
-const tbody = document.getElementById('tbody');
-const countEl = document.getElementById('count');
-const summaryEl = document.getElementById('summary');
-const noteEl = document.getElementById('groupNote');
-const tabs = [...document.querySelectorAll('.tab-btn')];
-const chips = [...document.querySelectorAll('.chip')];
-
-const EQ_OPTIONS = {
-  A: [
-    ['ALL', 'ทุกอุปกรณ์ (Group A)'],
-    ['ons', 'มี DWDM ONS 15454'],
-    ['ncs', 'มี DWDM NCS 2006'],
-    ['ucsc', 'มี UCSC-C220-M5SX'],
-    ['c9300', 'มี C9300'],
-    ['p1', 'มี Rectifier Power One'],
-    ['modu', 'มี Rectifier Moduflex']
-  ],
-  B: [
-    ['ALL', 'ทุกอุปกรณ์ (Group B)'],
-    ['ons', 'มี DWDM ONS 15454'],
-    ['ncs', 'มี DWDM NCS 2006'],
-    ['asr9910', 'มี IP Core Router ASR 9910'],
-    ['asr920', 'มี Router ASR 920'],
-    ['modu', 'มี Rectifier Moduflex']
-  ]
-};
-
 function hasEq(v) { return v !== '-' && v !== ''; }
 function fmtEq(v) { return v === '-' ? '<span class="muted-dash">—</span>' : `<span class="eq-on">${v}</span>`; }
 function fmtType(v) { return v === '-' ? '<span class="muted-dash">—</span>' : v; }
-
-function syncChips(area) {
-  chips.forEach(c => c.classList.toggle('active', c.dataset.area === area));
+function fmtSla(v) {
+  const cls = v === 'SLA-1' ? 'sla-1' : (v === 'SLA-2' ? 'sla-2' : 'sla-3');
+  return `<span class="tag ${cls}">${v}</span>`;
 }
 
-function setupGroupUI() {
-  tabs.forEach(t => {
-    const isAct = t.dataset.group === activeGroup;
-    t.classList.toggle('active', isAct);
-    t.setAttribute('aria-selected', String(isAct));
+const elA = {
+  q: document.getElementById('qA'), area: document.getElementById('areaA'),
+  sla: document.getElementById('slaA'), eq: document.getElementById('eqA'),
+  tbody: document.getElementById('tbodyA'), count: document.getElementById('countA'),
+  summary: document.getElementById('summaryA')
+};
+const elB = {
+  q: document.getElementById('qB'), area: document.getElementById('areaB'),
+  sla: document.getElementById('slaB'), eq: document.getElementById('eqB'),
+  tbody: document.getElementById('tbodyB'), count: document.getElementById('countB'),
+  summary: document.getElementById('summaryB')
+};
+
+function syncChips(group, area) {
+  document.querySelectorAll(`.quick-areas[data-target="${group}"] .chip`)
+    .forEach(c => c.classList.toggle('active', c.dataset.area === area));
+}
+
+function renderA() {
+  const q = elA.q.value.trim().toLowerCase();
+  const area = elA.area.value, sla = elA.sla.value, eq = elA.eq.value;
+  const list = GROUP_A.filter(r => {
+    if (area !== 'ALL' && r[2] !== area) return false;
+    if (sla !== 'ALL' && r[10] !== sla) return false;
+    if (eq === 'ons' && !hasEq(r[4])) return false;
+    if (eq === 'ncs' && !hasEq(r[5])) return false;
+    if (eq === 'ucsc' && !hasEq(r[6])) return false;
+    if (eq === 'c9300' && !hasEq(r[7])) return false;
+    if (eq === 'p1' && !hasEq(r[8])) return false;
+    if (eq === 'modu' && !hasEq(r[9])) return false;
+    return !q || r.join(' ').toLowerCase().includes(q);
   });
-
-  eqEl.innerHTML = EQ_OPTIONS[activeGroup].map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
-
-  if (activeGroup === 'A') {
-    noteEl.innerHTML = '<strong>Group A (61 รายการ):</strong> คอลัมน์อุปกรณ์ประกอบด้วย DWDM ONS 15454, DWDM NCS 2006, NMS Server UCSC-C220-M5SX, NMS Switch C9300, Rectifier Power One และ Rectifier Moduflex';
-    thead.innerHTML = `<tr>
-      <th>ที่</th><th>พื้นที่ดำเนินการ</th><th>พื้นที่</th><th>ประเภท DWDM</th>
-      <th>DWDM ONS 15454</th><th>DWDM NCS 2006</th><th>UCSC-C220-M5SX</th>
-      <th>C9300</th><th>Rectifier Power One</th><th>Rectifier Moduflex</th><th>SLA</th>
-    </tr>`;
-  } else {
-    noteEl.innerHTML = '<strong>Group B (22 รายการ):</strong> คอลัมน์อุปกรณ์ประกอบด้วย DWDM ONS 15454, DWDM NCS 2006, IP Core Router ASR 9910, Router ASR 920 และ Rectifier Moduflex · ลำดับ 21–22 ระบุชื่อซ้ำกับลำดับ 21 ในรูปต้นฉบับ';
-    thead.innerHTML = `<tr>
-      <th>ที่</th><th>พื้นที่ดำเนินการ</th><th>พื้นที่</th><th>ประเภท DWDM</th>
-      <th>DWDM ONS 15454</th><th>DWDM NCS 2006</th><th>ASR 9910</th>
-      <th>ASR 920</th><th>Rectifier Moduflex</th><th>SLA</th>
-    </tr>`;
-  }
+  elA.count.textContent = `พบ ${list.length} / ${GROUP_A.length} รายการ`;
+  elA.summary.textContent = `ONS 15454: ${list.filter(r => hasEq(r[4])).length} · NCS 2006: ${list.filter(r => hasEq(r[5])).length} · Power One: ${list.filter(r => hasEq(r[8])).length} · Moduflex: ${list.filter(r => hasEq(r[9])).length}`;
+  elA.tbody.innerHTML = list.map(r => `<tr>
+    <td>${r[0]}</td><td class="name"><strong>${r[1]}</strong></td><td><code>${r[2]}</code></td>
+    <td>${fmtType(r[3])}</td><td>${fmtEq(r[4])}</td><td>${fmtEq(r[5])}</td><td>${fmtEq(r[6])}</td>
+    <td>${fmtEq(r[7])}</td><td>${fmtEq(r[8])}</td><td>${fmtEq(r[9])}</td><td>${fmtSla(r[10])}</td>
+  </tr>`).join('');
 }
 
-function render() {
-  const q = qEl.value.trim().toLowerCase();
-  const area = areaEl.value;
-  const sla = slaEl.value;
-  const eq = eqEl.value;
-
-  if (activeGroup === 'A') {
-    const list = GROUP_A.filter(r => {
-      if (area !== 'ALL' && r[2] !== area) return false;
-      if (sla !== 'ALL' && r[10] !== sla) return false;
-      if (eq === 'ons' && !hasEq(r[4])) return false;
-      if (eq === 'ncs' && !hasEq(r[5])) return false;
-      if (eq === 'ucsc' && !hasEq(r[6])) return false;
-      if (eq === 'c9300' && !hasEq(r[7])) return false;
-      if (eq === 'p1' && !hasEq(r[8])) return false;
-      if (eq === 'modu' && !hasEq(r[9])) return false;
-      if (q && !r.join(' ').toLowerCase().includes(q)) return false;
-      return true;
-    });
-
-    const cOns = list.filter(r => hasEq(r[4])).length;
-    const cNcs = list.filter(r => hasEq(r[5])).length;
-    const cP1 = list.filter(r => hasEq(r[8])).length;
-    const cModu = list.filter(r => hasEq(r[9])).length;
-
-    countEl.textContent = `Group A: พบ ${list.length} / ${GROUP_A.length} รายการ`;
-    summaryEl.textContent = `ONS 15454: ${cOns} · NCS 2006: ${cNcs} · Power One: ${cP1} · Moduflex: ${cModu}`;
-
-    tbody.innerHTML = list.map(r => {
-      const slaCls = r[10] === 'SLA-1' ? 'sla-1' : (r[10] === 'SLA-2' ? 'sla-2' : 'sla-3');
-      return `<tr>
-        <td>${r[0]}</td><td class="name"><strong>${r[1]}</strong></td><td><code>${r[2]}</code></td>
-        <td>${fmtType(r[3])}</td><td>${fmtEq(r[4])}</td><td>${fmtEq(r[5])}</td><td>${fmtEq(r[6])}</td>
-        <td>${fmtEq(r[7])}</td><td>${fmtEq(r[8])}</td><td>${fmtEq(r[9])}</td>
-        <td><span class="tag ${slaCls}">${r[10]}</span></td>
-      </tr>`;
-    }).join('');
-  } else {
-    const list = GROUP_B.filter(r => {
-      if (area !== 'ALL' && r[2] !== area) return false;
-      if (sla !== 'ALL' && r[9] !== sla) return false;
-      if (eq === 'ons' && !hasEq(r[4])) return false;
-      if (eq === 'ncs' && !hasEq(r[5])) return false;
-      if (eq === 'asr9910' && !hasEq(r[6])) return false;
-      if (eq === 'asr920' && !hasEq(r[7])) return false;
-      if (eq === 'modu' && !hasEq(r[8])) return false;
-      if (q && !r.join(' ').toLowerCase().includes(q)) return false;
-      return true;
-    });
-
-    const cOns = list.filter(r => hasEq(r[4])).length;
-    const cNcs = list.filter(r => hasEq(r[5])).length;
-    const c9910 = list.filter(r => hasEq(r[6])).length;
-    const c920 = list.filter(r => hasEq(r[7])).length;
-    const cModu = list.filter(r => hasEq(r[8])).length;
-
-    countEl.textContent = `Group B: พบ ${list.length} / ${GROUP_B.length} รายการ`;
-    summaryEl.textContent = `ONS 15454: ${cOns} · NCS 2006: ${cNcs} · ASR 9910: ${c9910} · ASR 920: ${c920} · Moduflex: ${cModu}`;
-
-    tbody.innerHTML = list.map(r => {
-      const slaCls = r[9] === 'SLA-1' ? 'sla-1' : (r[9] === 'SLA-2' ? 'sla-2' : 'sla-3');
-      return `<tr>
-        <td>${r[0]}</td><td class="name"><strong>${r[1]}</strong></td><td><code>${r[2]}</code></td>
-        <td>${fmtType(r[3])}</td><td>${fmtEq(r[4])}</td><td>${fmtEq(r[5])}</td><td>${fmtEq(r[6])}</td>
-        <td>${fmtEq(r[7])}</td><td>${fmtEq(r[8])}</td><td><span class="tag ${slaCls}">${r[9]}</span></td>
-      </tr>`;
-    }).join('');
-  }
+function renderB() {
+  const q = elB.q.value.trim().toLowerCase();
+  const area = elB.area.value, sla = elB.sla.value, eq = elB.eq.value;
+  const list = GROUP_B.filter(r => {
+    if (area !== 'ALL' && r[2] !== area) return false;
+    if (sla !== 'ALL' && r[9] !== sla) return false;
+    if (eq === 'ons' && !hasEq(r[4])) return false;
+    if (eq === 'ncs' && !hasEq(r[5])) return false;
+    if (eq === 'asr9910' && !hasEq(r[6])) return false;
+    if (eq === 'asr920' && !hasEq(r[7])) return false;
+    if (eq === 'modu' && !hasEq(r[8])) return false;
+    return !q || r.join(' ').toLowerCase().includes(q);
+  });
+  elB.count.textContent = `พบ ${list.length} / ${GROUP_B.length} รายการ`;
+  elB.summary.textContent = `ONS 15454: ${list.filter(r => hasEq(r[4])).length} · NCS 2006: ${list.filter(r => hasEq(r[5])).length} · ASR 9910: ${list.filter(r => hasEq(r[6])).length} · ASR 920: ${list.filter(r => hasEq(r[7])).length} · Moduflex: ${list.filter(r => hasEq(r[8])).length}`;
+  elB.tbody.innerHTML = list.map(r => `<tr>
+    <td>${r[0]}</td><td class="name"><strong>${r[1]}</strong></td><td><code>${r[2]}</code></td>
+    <td>${fmtType(r[3])}</td><td>${fmtEq(r[4])}</td><td>${fmtEq(r[5])}</td><td>${fmtEq(r[6])}</td>
+    <td>${fmtEq(r[7])}</td><td>${fmtEq(r[8])}</td><td>${fmtSla(r[9])}</td>
+  </tr>`).join('');
 }
 
-tabs.forEach(t => t.addEventListener('click', () => {
-  activeGroup = t.dataset.group;
-  setupGroupUI();
-  render();
-}));
-chips.forEach(c => c.addEventListener('click', () => {
-  areaEl.value = c.dataset.area;
-  syncChips(c.dataset.area);
-  render();
-}));
-areaEl.addEventListener('change', () => { syncChips(areaEl.value); render(); });
-[qEl, slaEl, eqEl].forEach(el => el.addEventListener('input', render));
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const g = btn.dataset.group;
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      const active = b.dataset.group === g;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    document.getElementById('panelA').classList.toggle('active', g === 'A');
+    document.getElementById('panelB').classList.toggle('active', g === 'B');
+  });
+});
 
-setupGroupUI();
-render();
+document.querySelectorAll('.quick-areas').forEach(box => {
+  const g = box.dataset.target;
+  box.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      if (g === 'A') { elA.area.value = chip.dataset.area; syncChips('A', chip.dataset.area); renderA(); }
+      else { elB.area.value = chip.dataset.area; syncChips('B', chip.dataset.area); renderB(); }
+    });
+  });
+});
+
+[elA.q, elA.sla, elA.eq].forEach(i => i.addEventListener('input', renderA));
+elA.area.addEventListener('change', () => { syncChips('A', elA.area.value); renderA(); });
+
+[elB.q, elB.sla, elB.eq].forEach(i => i.addEventListener('input', renderB));
+elB.area.addEventListener('change', () => { syncChips('B', elB.area.value); renderB(); });
+
+renderA();
+renderB();
 </script>
 </body>
 </html>
