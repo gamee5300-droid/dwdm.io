@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ค้นหา Node TOR ปี 2570 (Group A &amp; B)</title>
+  <style>
+    :root {
+      --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8;
+      --accent:#38bdf8; --border:#334155; --sla1:#7f1d1d; --sla1t:#fecaca;
+      --sla2:#7c2d12; --sla2t:#fed7aa; --sla3:#1e3a8a; --sla3t:#bfdbfe;
+    }
+    * { box-sizing:border-box; }
+    body { font-family:system-ui,-apple-system,sans-serif; max-width:1160px; margin:24px auto; padding:0 16px; background:var(--bg); color:var(--text); line-height:1.5; }
+    nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; position:sticky; top:0; background:rgba(15,23,42,0.94); backdrop-filter:blur(8px); padding:10px 0; z-index:10; border-bottom:1px solid var(--border); }
+    nav a { text-decoration:none; color:var(--text); background:var(--card); border:1px solid var(--border); padding:6px 12px; border-radius:8px; font-size:0.9rem; }
+    nav a.active { background:#0284c7; border-color:#38bdf8; color:#fff; font-weight:600; }
+    h1 { margin:0 0 6px; font-size:1.5rem; }
+    .sub { color:var(--muted); margin-bottom:14px; font-size:0.92rem; }
+    .warn { background:rgba(250,204,21,0.12); border:1px solid rgba(250,204,21,0.45); color:#fef08a; border-radius:10px; padding:10px 12px; margin-bottom:14px; font-size:0.88rem; }
+    .controls { display:grid; grid-template-columns:2fr repeat(3, minmax(140px, 1fr)); gap:10px; margin-bottom:12px; }
+    input, select { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 12px; font-size:0.92rem; width:100%; }
+    .quick-areas { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+    .chip { background:var(--card); border:1px solid var(--border); color:var(--text); padding:5px 10px; border-radius:999px; font-size:0.82rem; cursor:pointer; }
+    .chip.active { background:#0284c7; border-color:#38bdf8; color:#fff; font-weight:600; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; color:var(--muted); font-size:0.88rem; margin-bottom:10px; }
+    .table-wrap { overflow-x:auto; max-height:66vh; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+    th, td { padding:8px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+    th { position:sticky; top:0; background:#0b1220; color:var(--accent); }
+    .tag { display:inline-block; padding:2px 8px; border-radius:6px; font-size:0.78rem; font-weight:700; }
+    .grp-a { background:#134e4a; color:#99f6e4; }
+    .grp-b { background:#312e81; color:#c7d2fe; }
+    .sla-1 { background:var(--sla1); color:var(--sla1t); }
+    .sla-2 { background:var(--sla2); color:var(--sla2t); }
+    .sla-3 { background:var(--sla3); color:var(--sla3t); }
+    .unclear { color:#fde68a; }
+    @media (max-width:760px) { .controls { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="./index.html">หน้าหลัก</a>
+    <a href="./alarms.html">คู่มือ Alarm ฉบับเต็ม</a>
+    <a href="./circuits.html">ค้นหา Node &amp; วงจร (99/80)</a>
+    <a href="./tor-nodes.html" class="active">Node TOR ปี 2570 (A/B)</a>
+  </nav>
+
+  <h1>ค้นหารายชื่อ Node ตาม TOR ปี 2570 (Group A &amp; B)</h1>
+  <div class="sub">อ้างอิง Final TOR MA DWDM ปี 2570 · Group A หน้า 55–58 (61 รายการ) · Group B หน้า 62–63 (22 รายการ)</div>
+
+  <div class="warn">
+    <strong>ข้อสังเกตจากไฟล์สแกน:</strong> SLA-1 = 4 ชม. · SLA-2 = 6 ชม. · SLA-3 (ILA) = 8 ชม. · บางแถวในต้นฉบับไม่ระบุคอลัมน์ประเภทชัดเจน (แสดงเป็น <code>?</code>) และ Group B ลำดับ 21–22 ระบุชื่อซ้ำกับลำดับ 21 ในเอกสารต้นฉบับ
+  </div>
+
+  <div class="controls">
+    <input id="q" type="search" placeholder="ค้นหาชื่อสถานี, พื้นที่ (เช่น ก.1, ฉ.3, สนญ.), ประเภท, SLA...">
+    <select id="groupFilter">
+      <option value="ALL">ทุก Group (83)</option>
+      <option value="A">Group A (1–61)</option>
+      <option value="B">Group B (1–22)</option>
+    </select>
+    <select id="areaFilter">
+      <option value="ALL">ทุกพื้นที่</option>
+      <option value="สนญ.">สนญ. (DC/DRC/SMC)</option>
+      <option value="น.3">น.3 (N3)</option>
+      <option value="ฉ.3">ฉ.3 (NE3)</option>
+      <option value="ก.1">ก.1 (C1)</option>
+      <option value="ก.2">ก.2 (C2)</option>
+      <option value="ก.3">ก.3 (C3)</option>
+      <option value="ต.1">ต.1 (S1)</option>
+    </select>
+    <select id="slaFilter">
+      <option value="ALL">ทุก SLA</option>
+      <option value="SLA-1">SLA-1 (4 ชม.)</option>
+      <option value="SLA-2">SLA-2 (6 ชม.)</option>
+      <option value="SLA-3">SLA-3 (8 ชม.)</option>
+    </select>
+  </div>
+
+  <div class="quick-areas" id="chips">
+    <button class="chip active" data-area="ALL">ทั้งหมด</button>
+    <button class="chip" data-area="สนญ.">สนญ.</button>
+    <button class="chip" data-area="น.3">น.3</button>
+    <button class="chip" data-area="ฉ.3">ฉ.3</button>
+    <button class="chip" data-area="ก.1">ก.1</button>
+    <button class="chip" data-area="ก.2">ก.2</button>
+    <button class="chip" data-area="ก.3">ก.3</button>
+    <button class="chip" data-area="ต.1">ต.1</button>
+  </div>
+
+  <div class="card">
+    <div class="meta">
+      <div id="count"></div>
+      <div id="summary"></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Group</th>
+            <th>ที่</th>
+            <th>พื้นที่ดำเนินการ</th>
+            <th>พื้นที่</th>
+            <th>ประเภท</th>
+            <th>SLA</th>
+            <th>หน้า</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+<script>
+const ROWS = [
+  ["A",1,"ศจฟ.กฟน.3 (ลพบุรี) (1)","น.3","ROADM","SLA-1",55],
+  ["A",2,"ศจฟ.กฟฉ.3 (นครราชสีมา) (1)","ฉ.3","ROADM","SLA-1",55],
+  ["A",3,"สฟฟ.ปากช่อง 1 (1)","ฉ.3","ILA","SLA-3",55],
+  ["A",4,"กฟส.สีคิ้ว (1)","ฉ.3","ILA","SLA-3",55],
+  ["A",5,"กฟส.วังน้ำเขียว","ฉ.3","ILA","SLA-3",55],
+  ["A",6,"กฟส.ปักธงชัย","ฉ.3","ILA","SLA-3",55],
+  ["A",7,"ศจฟ.กฟก.1 (อยุธยา) (1)","ก.1","ROADM","SLA-1",55],
+  ["A",8,"สฟฟ.นนทรี","ก.1","ROADM","SLA-2",55],
+  ["A",9,"กฟส.เมืองสระบุรี","ก.1","ROADM","SLA-2",55],
+  ["A",10,"สฟฟ.เสนา","ก.1","ROADM","SLA-2",55],
+  ["A",11,"สฟฟ.องค์รักษ์ (1)","ก.1","ROADM","SLA-2",55],
+  ["A",12,"สฟฟ.องค์รักษ์ (2)","ก.1","ILA","SLA-3",55],
+  ["A",13,"กฟส.นาดี","ก.1","ILA","SLA-3",55],
+  ["A",14,"สฟฟ.บางขันธ์ 1","ก.1","ILA","SLA-3",55],
+  ["A",15,"สฟฟ.บางพระครู","ก.1","ILA","SLA-3",55],
+  ["A",16,"สฟฟ.หนองปลิง","ก.1","ILA","SLA-3",55],
+  ["A",17,"สฟฟ.นครนายก (1)","ก.1","ILA","SLA-3",55],
+  ["A",18,"สฟฟ.ปราจีนบุรี (1)","ก.1","ILA","SLA-3",55],
+  ["A",19,"สฟฟ.มวกเหล็ก (1)","ก.1","ILA","SLA-3",55],
+  ["A",20,"สฟฟ.ธัญบุรี","ก.1","ILA","SLA-3",55],
+  ["A",21,"สฟฟ.รังสิตใต้","ก.1","ILA","SLA-3",56],
+  ["A",22,"กฟส.เมืองปทุมธานี","ก.1","ILA","SLA-3",56],
+  ["A",23,"สฟฟ.ไทรน้อย (1)","ก.1","ILA","SLA-3",56],
+  ["A",24,"สฟฟ.ไทรน้อย (2)","ก.1","ILA","SLA-3",56],
+  ["A",25,"สฟฟ.วังน้ำเย็น","ก.1","ILA","SLA-3",56],
+  ["A",26,"สฟฟ.สระแก้ว","ก.1","ILA","SLA-3",56],
+  ["A",27,"สฟฟ.อ่างทอง","ก.1","ILA","SLA-3",56],
+  ["A",28,"ศจฟ.กฟก.2 (ชลบุรี) (1)","ก.2","ROADM","SLA-1",56],
+  ["A",29,"สฟฟ.แกลง","ก.2","ROADM","SLA-2",56],
+  ["A",30,"สฟฟ.ฉะเชิงเทรา 1","ก.2","ROADM","SLA-2",56],
+  ["A",31,"สฟฟ.จันทบุรี","ก.2","ROADM","SLA-2",56],
+  ["A",32,"สฟฟ.บ้านบึง","ก.2","ROADM","SLA-2",56],
+  ["A",33,"สฟฟ.คลองใหม่","ก.2","ILA","SLA-3",56],
+  ["A",34,"กฟส.บ้านบึง","ก.2","ILA","SLA-3",56],
+  ["A",35,"สฟฟ.หนองใหญ่","ก.2","ILA","SLA-3",56],
+  ["A",36,"สฟฟ.คลองขวาง (1)","ก.2","ILA","SLA-3",56],
+  ["A",37,"สฟฟ.คลองขวาง (2)","ก.2","ILA","SLA-3",56],
+  ["A",38,"สฟฟ.โป่งน้ำร้อน","ก.2","ILA","SLA-3",56],
+  ["A",39,"สฟฟ.พนมสารคาม","ก.2","ILA","SLA-3",56],
+  ["A",40,"ศจฟ.กฟก.3 (นครปฐม) (1)","ก.3","ROADM","SLA-1",56],
+  ["A",41,"กฟส.เมืองสุพรรณบุรี","ก.3","ROADM","SLA-2",57],
+  ["A",42,"สฟฟ.กระทุ่มแบน 1","ก.3","ROADM","SLA-2",57],
+  ["A",43,"สฟฟ.บางเลน (1)","ก.3","ROADM","SLA-2",57],
+  ["A",44,"สฟฟ.บางเลน (2)","ก.3","ILA","SLA-3",57],
+  ["A",45,"สฟฟ.อู่ทอง","ก.3","ILA","SLA-3",57],
+  ["A",46,"คลังพัสดุกาญจนบุรี","ก.3","ILA","SLA-3",57],
+  ["A",47,"สฟฟ.สมุทรสาคร 4","ก.3","ILA","SLA-3",57],
+  ["A",48,"สฟฟ.ศาลายา (1)","ก.3","ILA","SLA-3",57],
+  ["A",49,"สฟฟ.ศาลายา (2)","ก.3","ILA","SLA-3",57],
+  ["A",50,"สฟฟ.กำแพงแสน","ก.3","ILA","SLA-3",57],
+  ["A",51,"ศจฟ.กฟต.1 (เพชรบุรี) (1)","ต.1","ROADM","SLA-1",57],
+  ["A",52,"สฟฟ.สมุทรสงคราม","ต.1","ROADM","SLA-2",57],
+  ["A",53,"สฟฟ.บ้านโป่ง 2","ต.1","ROADM","SLA-2",57],
+  ["A",54,"สฟฟ.โพธาราม","ต.1","ILA","SLA-3",57],
+  ["A",55,"สฟฟ.ปากท่อ","ต.1","ILA","SLA-3",57],
+  ["A",56,"สนญ.กฟภ.ศสฟ. (SMC)","สนญ.","ROADM","SLA-1",57],
+  ["A",57,"สนญ.กฟภ.อสก.3 ชั้น 9","สนญ.","ROADM","SLA-1",57],
+  ["A",58,"ศูนย์ข้อมูล (Data Center) (1)","สนญ.","?","SLA-1",57],
+  ["A",59,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (1)","สนญ.","?","SLA-1",57],
+  ["A",60,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (3)","สนญ.","ROADM","SLA-1",58],
+  ["A",61,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (4)","สนญ.","ILA","SLA-1",58],
+  ["B",1,"ศูนย์ข้อมูล (Data Center) (1)","สนญ.","ROADM","SLA-1",62],
+  ["B",2,"ศูนย์ข้อมูล (Data Center) (1)","สนญ.","?","SLA-1",62],
+  ["B",3,"ศูนย์ข้อมูล (Data Center) (2)","สนญ.","ROADM","SLA-1",62],
+  ["B",4,"ศูนย์ข้อมูล (Data Center) (2)","สนญ.","?","SLA-1",62],
+  ["B",5,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (1)","สนญ.","ROADM","SLA-1",62],
+  ["B",6,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (1)","สนญ.","?","SLA-1",62],
+  ["B",7,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (2)","สนญ.","ROADM","SLA-1",62],
+  ["B",8,"ศูนย์สำรองข้อมูล (Disaster Recovery Center) (2)","สนญ.","?","SLA-1",62],
+  ["B",9,"ศจฟ.กฟน.3 (ลพบุรี) (1)","น.3","?","SLA-1",62],
+  ["B",10,"ศจฟ.กฟน.3 (ลพบุรี) (2)","น.3","?","SLA-1",62],
+  ["B",11,"ศจฟ.กฟฉ.3 (นครราชสีมา) (1)","ฉ.3","?","SLA-1",62],
+  ["B",12,"ศจฟ.กฟฉ.3 (นครราชสีมา) (2)","ฉ.3","?","SLA-1",62],
+  ["B",13,"ศจฟ.กฟก.1 (อยุธยา) (1)","ก.1","?","SLA-1",62],
+  ["B",14,"ศจฟ.กฟก.1 (อยุธยา) (2)","ก.1","?","SLA-1",62],
+  ["B",15,"สฟฟ.นครนายก (2)","ก.1","ILA","SLA-3",62],
+  ["B",16,"สฟฟ.ปราจีนบุรี (2)","ก.1","ILA","SLA-3",62],
+  ["B",17,"ศจฟ.กฟก.2 (ชลบุรี) (1)","ก.2","?","SLA-1",62],
+  ["B",18,"ศจฟ.กฟก.2 (ชลบุรี) (2)","ก.2","?","SLA-1",62],
+  ["B",19,"ศจฟ.กฟก.3 (นครปฐม) (1)","ก.3","?","SLA-1",63],
+  ["B",20,"ศจฟ.กฟก.3 (นครปฐม) (2)","ก.3","?","SLA-1",63],
+  ["B",21,"ศจฟ.กฟต.1 (เพชรบุรี) (1)","ต.1","?","SLA-1",63],
+  ["B",22,"ศจฟ.กฟต.1 (เพชรบุรี) (1) [ซ้ำในต้นฉบับ]","ต.1","?","SLA-1",63]
+];
+
+const qEl = document.getElementById('q');
+const grpEl = document.getElementById('groupFilter');
+const areaEl = document.getElementById('areaFilter');
+const slaEl = document.getElementById('slaFilter');
+const tbody = document.getElementById('tbody');
+const countEl = document.getElementById('count');
+const summaryEl = document.getElementById('summary');
+const chips = [...document.querySelectorAll('.chip')];
+
+function syncChips(area) {
+  chips.forEach(c => c.classList.toggle('active', c.dataset.area === area));
+}
+
+function render() {
+  const q = qEl.value.trim().toLowerCase();
+  const grp = grpEl.value;
+  const area = areaEl.value;
+  const sla = slaEl.value;
+
+  const list = ROWS.filter(r => {
+    if (grp !== 'ALL' && r[0] !== grp) return false;
+    if (area !== 'ALL' && r[3] !== area) return false;
+    if (sla !== 'ALL' && r[5] !== sla) return false;
+    if (q) {
+      const hay = `${r[0]} ${r[1]} ${r[2]} ${r[3]} ${r[4]} ${r[5]} หน้า ${r[6]}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const cA = list.filter(r => r[0] === 'A').length;
+  const cB = list.filter(r => r[0] === 'B').length;
+  const c1 = list.filter(r => r[5] === 'SLA-1').length;
+  const c2 = list.filter(r => r[5] === 'SLA-2').length;
+  const c3 = list.filter(r => r[5] === 'SLA-3').length;
+
+  countEl.textContent = `พบ ${list.length} / ${ROWS.length} รายการ`;
+  summaryEl.textContent = `Group A: ${cA} · Group B: ${cB} | SLA-1: ${c1} · SLA-2: ${c2} · SLA-3: ${c3}`;
+
+  tbody.innerHTML = list.map(r => {
+    const grpCls = r[0] === 'A' ? 'grp-a' : 'grp-b';
+    const slaCls = r[5] === 'SLA-1' ? 'sla-1' : (r[5] === 'SLA-2' ? 'sla-2' : 'sla-3');
+    const typeHtml = r[4] === '?' ? '<span class="unclear">?</span>' : r[4];
+    return `<tr>
+      <td><span class="tag ${grpCls}">Group ${r[0]}</span></td>
+      <td>${r[1]}</td>
+      <td><strong>${r[2]}</strong></td>
+      <td><code>${r[3]}</code></td>
+      <td>${typeHtml}</td>
+      <td><span class="tag ${slaCls}">${r[5]}</span></td>
+      <td>${r[6]}</td>
+    </tr>`;
+  }).join('');
+}
+
+chips.forEach(c => c.addEventListener('click', () => {
+  areaEl.value = c.dataset.area;
+  syncChips(c.dataset.area);
+  render();
+}));
+areaEl.addEventListener('change', () => { syncChips(areaEl.value); render(); });
+[qEl, grpEl, slaEl].forEach(el => el.addEventListener('input', render));
+render();
+</script>
+</body>
+</html>
